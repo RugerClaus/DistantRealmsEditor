@@ -42,3 +42,8 @@ Development version Alpha 0.1.0 - 2026-09-01
 - Can render the whole world at once or a single position at a time
 - Bug fixes to UIEditor
 - Builds now reset dev to true after building
+
+Development version Alpha 0.1.1 - 2026-09-17
+---------------------------------------------
+- Upgraded to Distant Realms 0.8.0-Alpha
+- Distant Realms Editor now uses the Distant Realms Accelerated Window with OpenGL via a compatibility layer that adapts the legacy 2D pygame API

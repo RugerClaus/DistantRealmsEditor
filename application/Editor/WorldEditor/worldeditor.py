@@ -332,16 +332,18 @@ class WorldEditor:
         self.dirty = True
 
     def reset_world_canvas(self):
+        self.state.set_state(WORLD_EDITOR_STATE.WORLD)
+
+        self.selected_world_position = None
+        self.selected_map = None
+
         self.canvas_view_x = self.editor_world.view_x
         self.canvas_view_y = self.editor_world.view_y
         self.canvas_view_width = self.editor_world.view_width
         self.canvas_view_height = self.editor_world.view_height
-        self.selected_map = None
-        self.cell_position = None
-        self.state.set_state(WORLD_EDITOR_STATE.WORLD)
 
-        self.map_selector.set_maps([])
-        self.map_properties.hide()
+        if self.map_properties:
+            self.map_properties.hide()
 
     def handle_event(self, event, command):
 
@@ -396,12 +398,13 @@ class WorldEditor:
         # Map selector remains independently interactive.
         if self.state.is_state(WORLD_EDITOR_STATE.MAP):
 
-            self.map_selector.handle_event(event, command)
-
             if event.type == self.system.input.keydown():
 
                 if event.key == self.system.input.keys.escape_key():
                     self.reset_world_canvas()
+                    return
+
+            self.map_selector.handle_event(event, command)
 
         # World/canvas mouse interaction.
         if event.type == self.system.input.mouse_button_down():
@@ -473,8 +476,10 @@ class WorldEditor:
             if not self.ui_updated:
                 self.update_ui()
 
-            cell_palette_file = self.system.os.path.join(self.system.os.path.dirname(self.active_filename), 
-                                                         self.active_file.get("cell_palette", ""))
+            cell_palette_file = self.system.os.path.join(
+                self.system.os.path.dirname(self.active_filename),
+                self.active_file.get("cell_palette", "cells.json")
+            )
 
             if self.cell_picker is None or self.cell_palette_file != cell_palette_file:
                 self.cell_picker = CellPalette(self, cell_palette_file)

@@ -50,6 +50,7 @@ class EditorUtility:
             return {
                 "type": "game world",
                 "name": project_name,
+                "cell_palette": "cells.json",
                 "maps": []
             }
 

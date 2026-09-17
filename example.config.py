@@ -1,21 +1,20 @@
 import platform
 
 config = {
-    "TITLE": "Distant Realms Editor",
-    "AUTHORS": ["RugerClaus"],
+    "TITLE": "Distant Realms Editor -",
     "VERSION": "0.1.0-alpha",
-    "FRAMEWORK VERSION": "0.7.1-alpha",
+    "FRAMEWORK VERSION": "0.8.0-alpha",
     "OS": platform.system(),
     "OSV": platform.version(),
     "OSR": platform.release(),
     "UPDATE_ZIP_NAME": "",
-    "UPDATER_WINDOWS": "",
-    "UPDATER_LINUX": "",
-    "UPDATER_VERSION": "",
-    "API_KEY": "",
-    "WINDOW_BACKEND": "pygame",
+    "UPDATER_WINDOWS": "updater.exe",
+    "UPDATER_LINUX": "updater",
+    "UPDATER_VERSION": "0.0.2",
+    "WINDOW_BACKEND": "backcompat",
     "NSTATURL": "https://snowblitz.net",
     "SPLASHSCREEN": True,
+    "API_KEY": "",
     "API": {
         "LEADERBOARD": "",
         "REGISTRATION_URL": "",
@@ -25,9 +24,10 @@ config = {
         "CURRENT_VERSION": "",
         "CREATE_SESSION": "",
     },
-    "ASSETS": {
+        "ASSETS": {
         "title": "assets/images/main/title.png",
         "default_font": "assets/font/OpenSansPX.ttf",
+        "bold": "assets/font/OpenSansPXBold.ttf",
 
         "splashpt1": "assets/images/main/splashpt1.png",
         "splashpt2": "assets/images/main/splashpt2.png",
@@ -45,6 +45,18 @@ config = {
         "button_clicked": "assets/sounds/sfx/button_clicked.mp3",
 
         "linux_icon": "assets/images/build/linux.png",
-        "windows_icon": "assets/images/build/windows.ico"
+        "windows_icon": "assets/images/build/windows.ico",
+
+        #shaders
+        "v": "shaders/v.glsl",
+        "f": "shaders/f.glsl",
+        "texturev": "shaders/texturev.glsl",
+        "texturef": "shaders/texturef.glsl",
+        "cube": "shaders/cube.glsl",
+        "plane": "shaders/plane.glsl",
+        "rectpulse": "shaders/rectpulse.glsl",
+        "fcellshader": "shaders/fcellshader.glsl",
+        "roundedrectf": "shaders/roundedrectf.glsl",
+        "roundedrectv": "shaders/roundedrectv.glsl"
     }
 }

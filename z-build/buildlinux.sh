@@ -21,8 +21,6 @@ if [ ! -f "$CONFIG" ]; then
   exit 1
 fi
 
-echo "Setting development mode to false..."
-printf "false" > "$ROOT/environment/dev"
 
 APP_NAME=$(jq -r '.app_name' "$CONFIG")
 MAIN=$(jq -r '.main' "$CONFIG")
@@ -98,6 +96,7 @@ function build_main() {
     --add-data "$ROOT/logs:logs" \
     --add-data "$ROOT/saves:saves" \
     --add-data "$ROOT/environment:environment" \
+    --add-data "$ROOT/shaders:shaders" \
     --distpath "$TMP_DIST" \
     --workpath "$WORK_ROOT/$APP_NAME" \
     --specpath "$SPEC_ROOT/$APP_NAME" \
@@ -142,7 +141,6 @@ function build_updater() {
 
   rm -rf "$TMP_DIST"
 }
-
 
 function zip_build() {
   if [ "$ARCHIVE_ENABLED" != "true" ]; then
@@ -217,6 +215,3 @@ else
 fi
 
 echo "Build completed."
-
-echo "Setting development mode to true..."
-printf "true" > "$ROOT/environment/dev"

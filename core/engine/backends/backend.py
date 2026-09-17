@@ -5,14 +5,12 @@
 ######
 
 import pygame
-import core.draw as draw
+import core.draw.backcompat as backcompat
 from OpenGL import GL, GLU
 class Backend:
-    def __init__(self):
+    def __init__(self,system):
         self.pygame = pygame
         self.pygame.init()
         self.pygame.font.init()
-        self.opengl = GL
-        self.openglu = GLU
-        self.draw = draw
-        self.draw.init()
+        self.backcompat = backcompat
+        self.backcompat.init(GL,GLU,pygame)

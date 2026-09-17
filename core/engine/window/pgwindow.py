@@ -18,6 +18,9 @@ class Window:
     def mask(self,surface):
         return self.system.backend.pygame.mask.from_surface(surface)
 
+    def update_surface(self, surface):
+        pass
+
     def set_mode(self, width=None, height=None, mode=None):
 
         width = width if width is not None else self.default_width
@@ -45,6 +48,9 @@ class Window:
 
     def transform_smoothscale(self,original,newW,newH):
         return self.system.backend.pygame.transform.smoothscale(original,(newW,newH))
+
+    def transform_rotate(self,surface,angle):
+        return self.system.backend.pygame.transform.rotate(surface,angle)
     
     def toggle_fullscreen(self):
         if not self.fullscreen:
@@ -157,6 +163,3 @@ class Window:
         return f"""{self.system.backend.pygame.display.Info()}\n,self.system.backend.PYGAMEDRIVER: \n{self.system.backend.pygame.display.get_driver()}
                 ,\n self.system.backend.PYGAMENUMDISPLAYS: {self.system.backend.pygame.display.get_num_displays()}
         """
-    
-    def quit(self):
-        return self.system.backend.pygame.quit()
