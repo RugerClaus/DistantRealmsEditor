@@ -706,7 +706,7 @@ class UIEditor:
     def draw(self):
         self.distant_realms.system.window.fill((white))
         if self.canvas:
-            self.canvas.fill((black))
+            self.canvas.fill((blue))
             self.draw_alignment_guides()
             self.distant_realms.system.window.blit(self.canvas,self.canvas_rect)
             for element in self.canvas_elements:

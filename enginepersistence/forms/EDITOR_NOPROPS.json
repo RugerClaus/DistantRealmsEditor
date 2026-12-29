@@ -587,7 +587,7 @@
         {
             "type": "label",
             "id": "options_label",
-            "text": "options: ",
+            "text": "options:",
             "position": [
                 0.89,
                 0.55

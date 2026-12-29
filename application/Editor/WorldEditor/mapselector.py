@@ -17,8 +17,9 @@ class MapSelector:
         self.label = Label(
             self.dr.system,
             "map_selector_label",
-            "Cellmap Layers:",
-            (0.85, 0.55),
+            "Layers:",
+            font_size=30,
+            position=(0.85, 0.55),
             color=black
         )
         self.create_viewport()
