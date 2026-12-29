@@ -20,8 +20,14 @@ class MapProperties:
         if selected_map is None:
             return
 
-        if self.ui_controller.show_ui("map_properties_form"):
-            self.ui_controller.scale()
+        if not self.world_editor.canvas_fullscreen:
+
+            if self.ui_controller.show_ui("map_properties_form"):
+                self.ui_controller.scale()
+        else:
+            if self.ui_controller.show_ui("map_properties_form_fs"):
+                self.ui_controller.scale()
+
 
         self.load_map_properties()
         self.visible = True

@@ -36,12 +36,20 @@ class MapSelector:
     def create_viewport(self):
         ww = self.dr.system.window.get_width()
         wh = self.dr.system.window.get_height()
-        self.viewport_rect = self.dr.system.window.Rect(
-            int(ww * 0.8),
-            int(wh * 0.58),
-            int(ww * 0.15),
-            int(wh * 0.4)
-        )
+        if not self.editor.canvas_fullscreen:
+            self.viewport_rect = self.dr.system.window.Rect(
+                int(ww * 0.8),
+                int(wh * 0.58),
+                int(ww * 0.15),
+                int(wh * 0.4)
+            )
+        else:
+            self.viewport_rect = self.dr.system.window.Rect(
+                int(ww * 0.895),
+                int(wh * 0.74),
+                int(ww * 0.1),
+                int(wh * 0.24)
+            )
         self.viewport = self.dr.system.window.make_surface(
             self.viewport_rect.width,
             self.viewport_rect.height,
@@ -56,28 +64,84 @@ class MapSelector:
         self.create_buttons()
 
     def create_buttons(self):
+    
         for index, map in enumerate(self.maps):
-            button = Button(
-                self.dr.system,
-                f"map_{index}",
-                map.name,
-                (0.5, 0.5),
-                font_size=30,
-                action=lambda m=map: self.select_map(m)
-            )
-            delete_button = Button(
-                self.dr.system,
-                f"delete_map_{index}",
-                "Delete",
-                (0.5, 0.5),
-                font_size=24,
-                action=lambda m=map: self.delete_map(m),
-                styles={
-                    "idle": {
-                        "text_color": red
+            if not self.editor.canvas_fullscreen:
+                button = Button(
+                    self.dr.system,
+                    f"map_{index}",
+                    map.name,
+                    (0.5, 0.5),
+                    font_size=30,
+                    action=lambda m=map: self.select_map(m),
+                    styles={
+                        "idle":
+                        {
+                            "border_width":0
+                        },
+                        "hover":
+                        {
+                            "border_width":0,
+                            "text_color": light_blue
+                        }
                     }
-                }
-            )
+                )
+                delete_button = Button(
+                    self.dr.system,
+                    f"delete_map_{index}",
+                    "Delete",
+                    (0.5, 0.5),
+                    font_size=24,
+                    action=lambda m=map: self.delete_map(m),
+                    styles={
+                        "idle": {
+                            "text_color": red,
+                            "border_width":0
+                        },
+                        "hover":
+                        {
+                         "border_width": 0   
+                        }
+                    }
+                )
+            else:
+                button = Button(
+                    self.dr.system,
+                    f"map_{index}",
+                    map.name,
+                    (0.5, 0.5),
+                    font_size=15,
+                    action=lambda m=map: self.select_map(m),
+                    styles={
+                        "idle":
+                        {
+                            "border_width":0
+                        },
+                        "hover":
+                        {
+                            "border_width":0,
+                            "text_color": light_blue
+                        }
+                    }
+                )
+                delete_button = Button(
+                    self.dr.system,
+                    f"delete_map_{index}",
+                    "Delete",
+                    (0.5, 0.5),
+                    font_size=15,
+                    action=lambda m=map: self.delete_map(m),
+                    styles={
+                        "idle": {
+                            "text_color": red,
+                            "border_width": 0
+                        },
+                        "hover":
+                        {
+                            "border_width":0
+                        }
+                    }
+                )
             self.buttons.append(button)
             self.delete_buttons.append(delete_button)
         self.update_button_positions()
@@ -166,7 +230,11 @@ class MapSelector:
             return
 
         button_height = self.buttons[0].surface.get_height()
-        top_padding = button_height // 2
+
+        if self.editor.canvas_fullscreen:
+            top_padding = button_height // 2
+        else:
+            top_padding = button_height
 
         for index, button in enumerate(self.buttons):
             y = (
@@ -174,37 +242,44 @@ class MapSelector:
                 + index * self.row_height
                 - self.scroll_offset
             )
+
             button.rect = button.surface.get_rect(
-                center=(
-                    self.viewport_rect.width * 0.42,
+                midleft=(
+                    self.viewport_rect.width * 0.08,
                     y
                 )
             )
 
             delete_button = self.delete_buttons[index]
+
             delete_button.rect = delete_button.surface.get_rect(
-                center=(
-                    self.viewport_rect.width * 0.86,
+                midright=(
+                    self.viewport_rect.width * 0.95,
                     y
                 )
             )
+
 
     def max_scroll(self):
         if not self.buttons:
             return 0
 
         button_height = self.buttons[0].surface.get_height()
+
         top_padding = button_height // 2
+        bottom_padding = button_height // 2
+
         content_height = (
             top_padding
             + (len(self.buttons) - 1) * self.row_height
-            + top_padding
+            + bottom_padding
         )
 
         return max(
             0,
             content_height - self.viewport_rect.height
         )
+
 
     def button_visible(self, button):
         return self.viewport.get_rect().colliderect(button.rect)

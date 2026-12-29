@@ -139,6 +139,35 @@ class Application:
 
     def initialize_world_editor(self):
         import importlib
+
+        from application.Editor.WorldEditor.core import worldmanager
+        from application.Editor.WorldEditor.core import mapmanager
+        from application.Editor.WorldEditor.core import initialization
+
+        from application.Editor.WorldEditor.rendering import worldrenderer
+        from application.Editor.WorldEditor.rendering import maprenderer
+        from application.Editor.WorldEditor.rendering import coordinaterenderer
+
+        from application.Editor.WorldEditor.input import eventhandler
+        from application.Editor.WorldEditor.input import coordinatehandler
+
+        from application.Editor.WorldEditor.ui import layout
+
         from application.Editor.WorldEditor import worldeditor
+
+        importlib.reload(worldmanager)
+        importlib.reload(mapmanager)
+        importlib.reload(initialization)
+
+        importlib.reload(worldrenderer)
+        importlib.reload(maprenderer)
+        importlib.reload(coordinaterenderer)
+
+        importlib.reload(eventhandler)
+        importlib.reload(coordinatehandler)
+
+        importlib.reload(layout)
+
         importlib.reload(worldeditor)
+
         self.editor = worldeditor.WorldEditor(self.distant_realms)

@@ -916,10 +916,10 @@
         },
         {
             "id": "world_name",
-            "type": "label",
+            "type": "header",
             "text": "world.json",
             "position": [
-                0.75,
+                0.755,
                 0.015
             ],
             "font_size": 25,

@@ -1,0 +1,948 @@
+{
+    "type": "form",
+    "name": "WORLD_EDITOR_CONTROLS_FS",
+    "elements": [
+        {
+            "id": "file_button",
+            "type": "button",
+            "font": "default",
+            "text": "File",
+            "position": [
+                0.015,
+                0.015
+            ],
+            "font_size": 20,
+            "action": "open_file_dropdown",
+            "styles": {
+                "idle": {
+                    "background": [
+                        40,
+                        40,
+                        40
+                    ],
+                    "border": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "border_width": 0,
+                    "border_radius": 0,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 2
+                },
+                "hover": {
+                    "background": [
+                        60,
+                        60,
+                        255
+                    ],
+                    "border": [
+                        200,
+                        20,
+                        20
+                    ],
+                    "border_width": 0,
+                    "border_radius": 0,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 2
+                },
+                "press": {
+                    "background": [
+                        20,
+                        20,
+                        20
+                    ],
+                    "border": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "border_width": 2,
+                    "border_radius": 8,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 5
+                },
+                "disable": {
+                    "background": [
+                        20,
+                        20,
+                        20
+                    ],
+                    "border": [
+                        100,
+                        100,
+                        100
+                    ],
+                    "border_width": 2,
+                    "border_radius": 8,
+                    "text_color": [
+                        100,
+                        100,
+                        100
+                    ],
+                    "padding": 5
+                },
+                "focused": {
+                    "background": [
+                        40,
+                        40,
+                        40
+                    ],
+                    "border": [
+                        0,
+                        255,
+                        255
+                    ],
+                    "border_width": 3,
+                    "border_radius": 8,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 5
+                }
+            }
+        },
+        {
+            "id": "edit_button",
+            "type": "button",
+            "font": "default",
+            "text": "Edit",
+            "position": [
+                0.0425,
+                0.015
+            ],
+            "font_size": 20,
+            "action": "open_edit_dropdown",
+            "styles": {
+                "idle": {
+                    "background": [
+                        40,
+                        40,
+                        40
+                    ],
+                    "border": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "border_width": 0,
+                    "border_radius": 0,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 2
+                },
+                "hover": {
+                    "background": [
+                        60,
+                        60,
+                        255
+                    ],
+                    "border": [
+                        200,
+                        20,
+                        20
+                    ],
+                    "border_width": 0,
+                    "border_radius": 0,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 2
+                },
+                "press": {
+                    "background": [
+                        20,
+                        20,
+                        20
+                    ],
+                    "border": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "border_width": 2,
+                    "border_radius": 8,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 5
+                },
+                "disable": {
+                    "background": [
+                        20,
+                        20,
+                        20
+                    ],
+                    "border": [
+                        100,
+                        100,
+                        100
+                    ],
+                    "border_width": 2,
+                    "border_radius": 8,
+                    "text_color": [
+                        100,
+                        100,
+                        100
+                    ],
+                    "padding": 5
+                },
+                "focused": {
+                    "background": [
+                        40,
+                        40,
+                        40
+                    ],
+                    "border": [
+                        0,
+                        255,
+                        255
+                    ],
+                    "border_width": 3,
+                    "border_radius": 8,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 5
+                }
+            }
+        },
+        {
+            "id": "world_button",
+            "type": "button",
+            "font": "default",
+            "text": "World",
+            "position": [
+                0.0785,
+                0.015
+            ],
+            "font_size": 20,
+            "action": "open_world_button_dropdown",
+            "styles": {
+                "idle": {
+                    "background": [
+                        40,
+                        40,
+                        40
+                    ],
+                    "border": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "border_width": 0,
+                    "border_radius": 0,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 2
+                },
+                "hover": {
+                    "background": [
+                        60,
+                        60,
+                        255
+                    ],
+                    "border": [
+                        200,
+                        20,
+                        20
+                    ],
+                    "border_width": 0,
+                    "border_radius": 0,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 2
+                },
+                "press": {
+                    "background": [
+                        20,
+                        20,
+                        20
+                    ],
+                    "border": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "border_width": 2,
+                    "border_radius": 8,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 5
+                },
+                "disable": {
+                    "background": [
+                        20,
+                        20,
+                        20
+                    ],
+                    "border": [
+                        100,
+                        100,
+                        100
+                    ],
+                    "border_width": 2,
+                    "border_radius": 8,
+                    "text_color": [
+                        100,
+                        100,
+                        100
+                    ],
+                    "padding": 5
+                },
+                "focused": {
+                    "background": [
+                        40,
+                        40,
+                        40
+                    ],
+                    "border": [
+                        0,
+                        255,
+                        255
+                    ],
+                    "border_width": 3,
+                    "border_radius": 8,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 5
+                }
+            }
+        },
+        {
+            "id": "view_button",
+            "type": "button",
+            "font": "default",
+            "text": "View",
+            "position": [
+                0.1165,
+                0.015
+            ],
+            "font_size": 20,
+            "action": "open_view_dropdown",
+            "styles": {
+                "idle": {
+                    "background": [
+                        40,
+                        40,
+                        40
+                    ],
+                    "border": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "border_width": 0,
+                    "border_radius": 0,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 2
+                },
+                "hover": {
+                    "background": [
+                        60,
+                        60,
+                        255
+                    ],
+                    "border": [
+                        200,
+                        20,
+                        20
+                    ],
+                    "border_width": 0,
+                    "border_radius": 0,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 2
+                },
+                "press": {
+                    "background": [
+                        20,
+                        20,
+                        20
+                    ],
+                    "border": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "border_width": 2,
+                    "border_radius": 8,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 5
+                },
+                "disable": {
+                    "background": [
+                        20,
+                        20,
+                        20
+                    ],
+                    "border": [
+                        100,
+                        100,
+                        100
+                    ],
+                    "border_width": 2,
+                    "border_radius": 8,
+                    "text_color": [
+                        100,
+                        100,
+                        100
+                    ],
+                    "padding": 5
+                },
+                "focused": {
+                    "background": [
+                        40,
+                        40,
+                        40
+                    ],
+                    "border": [
+                        0,
+                        255,
+                        255
+                    ],
+                    "border_width": 3,
+                    "border_radius": 8,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 5
+                }
+            }
+        },
+        {
+            "id": "tools_button",
+            "type": "button",
+            "font": "default",
+            "text": "Tools",
+            "position": [
+                0.1525,
+                0.015
+            ],
+            "font_size": 20,
+            "action": "open_tools_dropdown",
+            "styles": {
+                "idle": {
+                    "background": [
+                        40,
+                        40,
+                        40
+                    ],
+                    "border": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "border_width": 0,
+                    "border_radius": 0,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 2
+                },
+                "hover": {
+                    "background": [
+                        60,
+                        60,
+                        255
+                    ],
+                    "border": [
+                        200,
+                        20,
+                        20
+                    ],
+                    "border_width": 0,
+                    "border_radius": 0,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 2
+                },
+                "press": {
+                    "background": [
+                        20,
+                        20,
+                        20
+                    ],
+                    "border": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "border_width": 2,
+                    "border_radius": 8,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 5
+                },
+                "disable": {
+                    "background": [
+                        20,
+                        20,
+                        20
+                    ],
+                    "border": [
+                        100,
+                        100,
+                        100
+                    ],
+                    "border_width": 2,
+                    "border_radius": 8,
+                    "text_color": [
+                        100,
+                        100,
+                        100
+                    ],
+                    "padding": 5
+                },
+                "focused": {
+                    "background": [
+                        40,
+                        40,
+                        40
+                    ],
+                    "border": [
+                        0,
+                        255,
+                        255
+                    ],
+                    "border_width": 3,
+                    "border_radius": 8,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 5
+                }
+            }
+        },
+        {
+            "id": "help_button",
+            "type": "button",
+            "font": "default",
+            "text": "Help",
+            "position": [
+                0.188,
+                0.015
+            ],
+            "font_size": 20,
+            "action": "open_help_dropdown",
+            "styles": {
+                "idle": {
+                    "background": [
+                        40,
+                        40,
+                        40
+                    ],
+                    "border": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "border_width": 0,
+                    "border_radius": 0,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 2
+                },
+                "hover": {
+                    "background": [
+                        60,
+                        60,
+                        255
+                    ],
+                    "border": [
+                        200,
+                        20,
+                        20
+                    ],
+                    "border_width": 0,
+                    "border_radius": 0,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 2
+                },
+                "press": {
+                    "background": [
+                        20,
+                        20,
+                        20
+                    ],
+                    "border": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "border_width": 2,
+                    "border_radius": 8,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 5
+                },
+                "disable": {
+                    "background": [
+                        20,
+                        20,
+                        20
+                    ],
+                    "border": [
+                        100,
+                        100,
+                        100
+                    ],
+                    "border_width": 2,
+                    "border_radius": 8,
+                    "text_color": [
+                        100,
+                        100,
+                        100
+                    ],
+                    "padding": 5
+                },
+                "focused": {
+                    "background": [
+                        40,
+                        40,
+                        40
+                    ],
+                    "border": [
+                        0,
+                        255,
+                        255
+                    ],
+                    "border_width": 3,
+                    "border_radius": 8,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 5
+                }
+            }
+        },
+        {
+            "id": "savequit_button",
+            "type": "button",
+            "font": "default",
+            "text": "Save & Quit",
+            "position": [
+                0.95,
+                0.015
+            ],
+            "font_size": 20,
+            "action": "save_and_quit_world_editor",
+            "styles": {
+                "idle": {
+                    "background": [
+                        240,
+                        150,
+                        150
+                    ],
+                    "border": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "border_width": 0,
+                    "border_radius": 0,
+                    "text_color": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "padding": 2
+                },
+                "hover": {
+                    "background": [
+                        255,
+                        150,
+                        150
+                    ],
+                    "border": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "border_width": 1,
+                    "border_radius": 0,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 2
+                },
+                "press": {
+                    "background": [
+                        20,
+                        20,
+                        20
+                    ],
+                    "border": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "border_width": 2,
+                    "border_radius": 8,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 5
+                },
+                "disable": {
+                    "background": [
+                        20,
+                        20,
+                        20
+                    ],
+                    "border": [
+                        100,
+                        100,
+                        100
+                    ],
+                    "border_width": 2,
+                    "border_radius": 8,
+                    "text_color": [
+                        100,
+                        100,
+                        100
+                    ],
+                    "padding": 5
+                },
+                "focused": {
+                    "background": [
+                        40,
+                        40,
+                        40
+                    ],
+                    "border": [
+                        0,
+                        255,
+                        255
+                    ],
+                    "border_width": 3,
+                    "border_radius": 8,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 5
+                }
+            }
+        },
+        {
+            "id": "create_map_button",
+            "type": "button",
+            "font": "default",
+            "text": "Create Map",
+            "position": [
+                0.62,
+                0.019299999999999998
+            ],
+            "font_size": 20,
+            "action": "create_new_map_layer",
+            "styles": {
+                "idle": {
+                    "background": [
+                        40,
+                        40,
+                        40
+                    ],
+                    "border": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "border_width": 0,
+                    "border_radius": 0,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 2
+                },
+                "hover": {
+                    "background": [
+                        60,
+                        60,
+                        60
+                    ],
+                    "border": [
+                        200,
+                        20,
+                        20
+                    ],
+                    "border_width": 3,
+                    "border_radius": 8,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 5
+                },
+                "press": {
+                    "background": [
+                        20,
+                        20,
+                        20
+                    ],
+                    "border": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "border_width": 2,
+                    "border_radius": 8,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 5
+                },
+                "disable": {
+                    "background": [
+                        20,
+                        20,
+                        20
+                    ],
+                    "border": [
+                        100,
+                        100,
+                        100
+                    ],
+                    "border_width": 2,
+                    "border_radius": 8,
+                    "text_color": [
+                        100,
+                        100,
+                        100
+                    ],
+                    "padding": 5
+                },
+                "focused": {
+                    "background": [
+                        40,
+                        40,
+                        40
+                    ],
+                    "border": [
+                        0,
+                        255,
+                        255
+                    ],
+                    "border_width": 3,
+                    "border_radius": 8,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 5
+                }
+            }
+        },
+        {
+            "id": "world_name",
+            "type": "header",
+            "text": "world.json",
+            "position": [
+                0.755,
+                0.015
+            ],
+            "font_size": 25,
+            "color": [
+                0,
+                0,
+                0
+            ]
+        },
+        {
+            "id": "new_label",
+            "type": "label",
+            "text": "World:",
+            "position": [
+                0.69,
+                0.014814814814814815
+            ],
+            "font_size": 30,
+            "color": [
+                0,
+                0,
+                0
+            ]
+        }
+    ]
+}

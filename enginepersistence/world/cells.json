@@ -17,7 +17,7 @@
             "color": [0, 255, 0],
             "properties": {
                 "collidable": false,
-                "receives_light": true
+                "receives_light": false
             }
         },
 
@@ -62,7 +62,7 @@
             "color": [0, 120, 255],
             "properties": {
                 "collidable": false,
-                "receives_light": true
+                "receives_light": false
             }
         },
 
@@ -71,7 +71,7 @@
             "color": [100, 100, 100],
             "properties": {
                 "collidable": true,
-                "receives_light": true
+                "receives_light": false
             }
         },
 
@@ -80,7 +80,7 @@
             "color": [255, 60, 0],
             "properties": {
                 "collidable": false,
-                "receives_light": true
+                "receives_light": false
             }
         },
 
@@ -89,7 +89,7 @@
             "color": [240, 210, 120],
             "properties": {
                 "collidable": false,
-                "receives_light": true
+                "receives_light": false
             }
         },
 
@@ -98,7 +98,7 @@
             "color": [160, 32, 240],
             "properties": {
                 "collidable": false,
-                "receives_light": true
+                "receives_light": false
             }
         },
 
@@ -107,7 +107,7 @@
             "color": [255, 80, 180],
             "properties": {
                 "collidable": false,
-                "receives_light": true
+                "receives_light": false
             }
         },
 
@@ -116,7 +116,7 @@
             "color": [0, 220, 220],
             "properties": {
                 "collidable": false,
-                "receives_light": true
+                "receives_light": false
             }
         },
 
@@ -125,7 +125,7 @@
             "color": [255, 140, 0],
             "properties": {
                 "collidable": false,
-                "receives_light": true
+                "receives_light": false
             }
         },
 
@@ -152,13 +152,13 @@
             "color": [0, 150, 120],
             "properties": {
                 "collidable": true,
-                "receives_light": true
+                "receives_light": false
             }
         },
 
         "17": {
-            "name": "violet",
-            "color": [100, 60, 200],
+            "name": "black",
+            "color": [10,10,10],
             "properties": {
                 "collidable": true,
                 "receives_light": false

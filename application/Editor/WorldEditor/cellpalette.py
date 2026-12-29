@@ -20,6 +20,12 @@ class CellPalette:
         self.cells = map_loader.def_loader.load(cell_file)
         self.tooltip = Tooltip(self.system, background_color=dark_gray, text_color=white)
         self.set_cells(self.cells)
+        self.visible = True
+
+        self.system.input.CommandModule.sequences["toggle_visibility"] = [
+            self.system.input.keys.l_ctrl_key(),
+            self.system.input.keys.tab_key()
+        ]
 
     def scale(self):
         self.cell_size = self.system.window.get_width() // 60
@@ -39,7 +45,7 @@ class CellPalette:
             y = self.padding + row * (self.cell_size + self.padding)
             self.rects[cell_id] = self.system.window.Rect(x, y, self.cell_size, self.cell_size)
 
-    def handle_event(self, event):
+    def handle_event(self, event,command):
         if event.type == self.system.input.mouse_motion():
             mx, my = self.system.input.get_mouse_pos()
 
@@ -90,19 +96,19 @@ class CellPalette:
                 break
 
     def draw(self):
-        for cell_id, rect in self.rects.items():
-            cell = self.cells[cell_id]
-            color = cell.get("color")
+            for cell_id, rect in self.rects.items():
+                cell = self.cells[cell_id]
+                color = cell.get("color")
 
-            if color is None:
-                color = light_gray
+                if color is None:
+                    color = light_gray
 
-            self.system.window.draw_rect(self.editor.cell_palette, color, rect)
-            self.system.window.draw_rect(self.editor.cell_palette, black, rect, 1)
+                self.system.window.draw_rect(self.editor.cell_palette, color, rect)
+                self.system.window.draw_rect(self.editor.cell_palette, black, rect, 1)
 
-            if cell_id == self.selected_cell:
-                self.system.window.draw_rect(self.editor.cell_palette, white, rect, 3)
+                if cell_id == self.selected_cell:
+                    self.system.window.draw_rect(self.editor.cell_palette, white, rect, 3)
 
-            surface = self.system.font.get_font(20).render(str(cell_id), True, black)
-            text_rect = surface.get_rect(center=rect.center)
-            self.editor.cell_palette.blit(surface, text_rect)
+                surface = self.system.font.get_font(20).render(str(cell_id), True, black)
+                text_rect = surface.get_rect(center=rect.center)
+                self.editor.cell_palette.blit(surface, text_rect)
