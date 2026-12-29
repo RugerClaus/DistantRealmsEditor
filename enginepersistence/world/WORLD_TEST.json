@@ -14,8 +14,8 @@
             "height": 1,
             "camera_follow_x": false,
             "camera_follow_y": false,
-            "wrap_x": true,
-            "wrap_y": true,
+            "wrap_x": false,
+            "wrap_y": false,
             "world_x": 0,
             "world_y": 0
         },

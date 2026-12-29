@@ -11,7 +11,7 @@
                 0.08
             ],
             "dimensions": [
-                0.1,
+                0.075,
                 0.025
             ],
             "font_size": 20,
@@ -42,7 +42,7 @@
                 0.14
             ],
             "dimensions": [
-                0.1,
+                0.075,
                 0.025
             ],
             "font_size": 20,
@@ -73,7 +73,7 @@
                 0.2
             ],
             "dimensions": [
-                0.1,
+                0.075,
                 0.025
             ],
             "font_size": 20,
@@ -101,7 +101,7 @@
             "text": "Camera Follow X:",
             "position": [
                 0.95,
-                0.41
+                0.47
             ],
             "font_size": 17,
             "color": [
@@ -119,7 +119,7 @@
                 0.26
             ],
             "dimensions": [
-                0.1,
+                0.075,
                 0.025
             ],
             "font_size": 20,
@@ -195,7 +195,7 @@
                 0.32
             ],
             "dimensions": [
-                0.1,
+                0.075,
                 0.025
             ],
             "font_size": 20,
@@ -226,7 +226,7 @@
                 0.38
             ],
             "dimensions": [
-                0.1,
+                0.075,
                 0.025
             ],
             "font_size": 20,
@@ -375,7 +375,7 @@
             "selected_option": "16x9",
             "position": [
                 0.95,
-                0.5
+                0.44
             ],
             "font_size": 15,
             "width": 0.08,
@@ -389,7 +389,7 @@
             "text": "Dimensions:",
             "position": [
                 0.95,
-                0.47
+                0.41
             ],
             "font_size": 17,
             "color": [
@@ -462,7 +462,7 @@
             "selected_option": "True",
             "position": [
                 0.95,
-                0.44
+                0.5
             ],
             "font_size": 15,
             "width": 0.07,

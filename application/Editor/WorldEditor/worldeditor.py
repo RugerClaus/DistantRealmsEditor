@@ -1,8 +1,12 @@
+from core.state.ApplicationLayer.Editor.WorldEditor.Toolbar.state import TOOLBAR_DROPDOWN_DISPLAY_STATE
+from core.state.ApplicationLayer.Editor.WorldEditor.Toolbar.statemanager import ToolbarDropdownDisplayStateManager
 from core.util.colors import *
 
-from core.state.ApplicationLayer.Editor.state import EDITOR_STATE
+from core.state.SystemLayer.UI.Button.state import BUTTON_STATE
 from core.state.ApplicationLayer.Editor.WorldEditor.state import WORLD_EDITOR_STATE
 from core.state.ApplicationLayer.Editor.WorldEditor.statemanager import WorldEditorStateManager
+
+from core.ui.uicontroller import UIController
 
 from application.Editor.WorldEditor.editorworld import EditorWorld
 from application.Editor.WorldEditor.mapselector import MapSelector
@@ -20,7 +24,6 @@ from application.Editor.WorldEditor.input.eventhandler import EventHandler
 from application.Editor.WorldEditor.input.coordinatehandler import CoordinateHandler
 
 from application.Editor.WorldEditor.ui.layout import EditorLayout
-
 
 class WorldEditor(
     WorldManager,
@@ -43,6 +46,8 @@ class WorldEditor(
         self.distant_realms = distant_realms
         self.system = distant_realms.system
         self.state = WorldEditorStateManager()
+        self.dropdown_ui_controller = UIController(self.system, self.distant_realms.ui)
+        self.toolbar_dropdown_state = ToolbarDropdownDisplayStateManager()
 
         self.system.input.CommandModule.sequences["save_project"] = [
             self.system.input.keys.l_ctrl_key(),
@@ -128,7 +133,6 @@ class WorldEditor(
         for element in active_ui.children:
             if element.id == "world_name":
                 element.set_text(world_name,black)
-                
 
         self.ui_updated = True
 
@@ -159,6 +163,8 @@ class WorldEditor(
             if self.map_properties:
                 if self.map_properties.visible:
                     self.map_properties.update()
+
+        self.dropdown_ui_controller.update()
 
     def draw(self):
         self.distant_realms.system.window.fill(white)
@@ -217,6 +223,8 @@ class WorldEditor(
         if self.map_properties:
             if self.map_properties.visible:
                 self.map_properties.draw()
+
+        self.dropdown_ui_controller.draw()
 
     def clean_up_states(self):
         pass

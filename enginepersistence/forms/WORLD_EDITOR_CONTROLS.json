@@ -16,9 +16,9 @@
             "styles": {
                 "idle": {
                     "background": [
-                        40,
-                        40,
-                        40
+                        255,
+                        255,
+                        255
                     ],
                     "border": [
                         255,
@@ -28,9 +28,9 @@
                     "border_width": 0,
                     "border_radius": 0,
                     "text_color": [
-                        255,
-                        255,
-                        255
+                        0,
+                        0,
+                        0
                     ],
                     "padding": 2
                 },
@@ -130,9 +130,9 @@
             "styles": {
                 "idle": {
                     "background": [
-                        40,
-                        40,
-                        40
+                        255,
+                        255,
+                        255
                     ],
                     "border": [
                         255,
@@ -142,9 +142,9 @@
                     "border_width": 0,
                     "border_radius": 0,
                     "text_color": [
-                        255,
-                        255,
-                        255
+                        0,
+                        0,
+                        0
                     ],
                     "padding": 2
                 },
@@ -244,9 +244,9 @@
             "styles": {
                 "idle": {
                     "background": [
-                        40,
-                        40,
-                        40
+                        255,
+                        255,
+                        255
                     ],
                     "border": [
                         255,
@@ -256,9 +256,9 @@
                     "border_width": 0,
                     "border_radius": 0,
                     "text_color": [
-                        255,
-                        255,
-                        255
+                        0,
+                        0,
+                        0
                     ],
                     "padding": 2
                 },
@@ -358,9 +358,9 @@
             "styles": {
                 "idle": {
                     "background": [
-                        40,
-                        40,
-                        40
+                        255,
+                        255,
+                        255
                     ],
                     "border": [
                         255,
@@ -370,9 +370,9 @@
                     "border_width": 0,
                     "border_radius": 0,
                     "text_color": [
-                        255,
-                        255,
-                        255
+                        0,
+                        0,
+                        0
                     ],
                     "padding": 2
                 },
@@ -472,9 +472,9 @@
             "styles": {
                 "idle": {
                     "background": [
-                        40,
-                        40,
-                        40
+                        255,
+                        255,
+                        255
                     ],
                     "border": [
                         255,
@@ -484,9 +484,9 @@
                     "border_width": 0,
                     "border_radius": 0,
                     "text_color": [
-                        255,
-                        255,
-                        255
+                        0,
+                        0,
+                        0
                     ],
                     "padding": 2
                 },
@@ -586,9 +586,9 @@
             "styles": {
                 "idle": {
                     "background": [
-                        40,
-                        40,
-                        40
+                        255,
+                        255,
+                        255
                     ],
                     "border": [
                         255,
@@ -598,9 +598,9 @@
                     "border_width": 0,
                     "border_radius": 0,
                     "text_color": [
-                        255,
-                        255,
-                        255
+                        0,
+                        0,
+                        0
                     ],
                     "padding": 2
                 },
