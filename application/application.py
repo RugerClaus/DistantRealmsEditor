@@ -1,6 +1,6 @@
 # core.application
 from helper import sine
-from core.state.RuntimeLayer.DevTools.DeveloperMode.state import DEVELOPER_MODE
+from core.state.SystemLayer.DevTools.DeveloperMode.state import DEVELOPER_MODE
 
 from core.util.colors import *
 from core.state.ApplicationLayer.Editor.statemanager import EditorStateManager

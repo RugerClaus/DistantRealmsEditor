@@ -47,3 +47,7 @@ Development version Alpha 0.1.1 - 2026-09-17
 ---------------------------------------------
 - Upgraded to Distant Realms 0.8.0-Alpha
 - Distant Realms Editor now uses the Distant Realms Accelerated Window with OpenGL via a compatibility layer that adapts the legacy 2D pygame API
+
+Development version Alpha 0.1.1 - 2026-12-28
+---------------------------------------------
+- Upgraded to Distant Realms 0.9.0-Alpha

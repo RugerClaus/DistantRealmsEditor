@@ -2,8 +2,9 @@ from systemlogging import log_warning
 
 from core.state.ApplicationLayer.state import APP_STATE
 from core.state.ApplicationLayer.statemanager import AppStateManager
-from core.state.RuntimeLayer.state import RUNTIME_STATE
-from core.state.RuntimeLayer.DevTools.DeveloperMode.state import DEVELOPER_MODE
+from core.state.SystemLayer.state import SYSTEM_STATE
+from core.state.SystemLayer.DevTools.DeveloperMode.state import DEVELOPER_MODE
+from core.state.SystemLayer.DevTools.Console.state import CONSOLE_STATE
 from core.ui.loader import UILoader
 from core.ui.actionmanager import UIActionManager
 from application.action_register import ActionRegistrar
@@ -23,12 +24,11 @@ class DistantRealms:
 
         keys = self.system.input.keys
         cm = self.system.input.CommandModule.sequences
-
         cm["reload_ui"] = [keys.F1_key(),keys.one_key()]
         cm["reload_application"] = [keys.F1_key(),keys.two_key()]
 
+
     def toggle_freeze(self):
-        print("toggling pause")
         if self.state.is_state(APP_STATE.FROZEN):
             self.state.set_state(APP_STATE.RUNNING)
         elif self.state.is_state(APP_STATE.RUNNING):
@@ -69,10 +69,7 @@ class DistantRealms:
         self.application.register_debug_telemetry()
         
     def handle_event(self, event,command=None):
-        self.ui_controller.handle_event(event)
-        
         if event.type == self.system.input.video_resize_event():
-
             if self.application:
                 self.application.scale()
             self.ui_controller.scale()
@@ -88,6 +85,9 @@ class DistantRealms:
             if self.state.is_state(APP_STATE.RUNNING):
                 self.application.handle_event(event,command)
 
+        if self.ui_controller:
+            self.ui_controller.handle_event(event)
+
     def draw(self):
         if self.application:
             self.application.draw()
@@ -97,7 +97,7 @@ class DistantRealms:
         main_menu = self.system.persistence.get_menu("MAIN")
         if main_menu.exists():
             self.ui_controller.show_ui("MAIN")
-        self.system.runtime_state.set_state(RUNTIME_STATE.APPLICATION)
+        self.system.system_state.set_state(SYSTEM_STATE.APPLICATION)
         self.reload_application()
         self.action_registrar.register()
 
@@ -105,7 +105,8 @@ class DistantRealms:
         self.application.reset()
 
     def update(self):
-        self.ui_controller.update()
+        if self.system.console_state.is_state(CONSOLE_STATE.OFF):
+            self.ui_controller.update()
         if self.state.is_state(APP_STATE.RUNNING):
             if self.application:
                 self.application.update()
