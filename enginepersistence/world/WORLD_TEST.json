@@ -21,7 +21,7 @@
         },
         {
             "file": "terrain0.map",
-            "z": 20,
+            "z": 10,
             "velocity": [
                 0.0,
                 0.0

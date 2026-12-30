@@ -29,6 +29,8 @@ class ActionRegistrar:
         self.distant_realms.actions.register("delete_selected_element", lambda: self.distant_realms.application.editor.delete_selected_element())
         self.distant_realms.actions.register("main_menu", self.distant_realms.application.navigation.main_menu)
 
+        self.distant_realms.actions.register("open_website_bugreporting", lambda: self.distant_realms.application.navigation.open_bug_reporter_on_website())
+
         self.distant_realms.actions.register("new_project_form",lambda: self.distant_realms.ui_controller.show_ui("newprojectform"))
         self.distant_realms.actions.register("load_ui_projects", self.distant_realms.application.initialize_ui_project_browser)
         self.distant_realms.actions.register("load_world_projects", self.distant_realms.application.initialize_world_project_browser)
@@ -36,12 +38,15 @@ class ActionRegistrar:
 
         self.distant_realms.actions.register("create_new_map_layer", lambda: self.distant_realms.application.editor.map_creator.show())
 
+        self.distant_realms.actions.register("toggle_canvas_size", lambda: self.distant_realms.application.editor.toggle_canvas_size())
+
         self.distant_realms.actions.register("generate_map", lambda: self.distant_realms.application.editor.map_creator.submit())
         self.distant_realms.actions.register("apply_map_layer_properties", lambda: self.distant_realms.application.editor.map_properties.submit())
         self.distant_realms.actions.register("cancel_map_generation", lambda: self.distant_realms.application.editor.map_creator.hide())
 
         self.distant_realms.actions.register("save_and_quit_world_editor", lambda: self.distant_realms.application.navigation.save_and_quit_we())
         self.distant_realms.actions.register("save_and_quit_cellmap_editor", lambda: self.distant_realms.application.navigation.save_and_quit_cme())
+        self.distant_realms.actions.register("save_world_editor_progress",lambda: self.distant_realms.application.editor.save())
 
         self.distant_realms.actions.register("open_settings", lambda: self.distant_realms.ui_controller.show_ui("editor_settings_root"))
         self.distant_realms.actions.register("audio_settings", lambda: self.distant_realms.ui_controller.show_ui("editor_audio_settings"))

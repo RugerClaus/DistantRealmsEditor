@@ -1,9 +1,28 @@
 from core.state.ApplicationLayer.Editor.WorldEditor.Toolbar.state import TOOLBAR_DROPDOWN_DISPLAY_STATE
 from core.state.ApplicationLayer.Editor.WorldEditor.state import WORLD_EDITOR_STATE
+from core.state.ApplicationLayer.Editor.SelectionMode.state import SELECTION_MODE_STATE
 from core.ui.type import WIDGET
 
 
 class EventHandler:
+
+    def toggle_canvas_size(self):
+        self.canvas_fullscreen = not self.canvas_fullscreen
+        if self.canvas_fullscreen:
+            self.distant_realms.ui_controller.show_ui("world_editor_controls_fs")
+            self.load_canvas_full()
+            self.cell_picker.visible = False
+            self.reset_world_canvas() 
+            self.update_ui()
+            self.scale()
+        else:
+            self.distant_realms.ui_controller.show_ui("world_editor_controls_fs")
+            self.load_canvas()
+            self.cell_picker.visible = False
+            self.distant_realms.ui_controller.show_ui("world_editor_controls")
+            self.reset_world_canvas() 
+            self.update_ui()
+            self.scale()
 
     def handle_event(self, event, command):
 
@@ -28,7 +47,7 @@ class EventHandler:
         # The properties UI is NOT modal.
         # It receives its own events, but the rest of the editor
         # should continue receiving events as well.
-        if self.map_properties and self.map_properties.visible and self.toolbar_dropdown_state.is_state(TOOLBAR_DROPDOWN_DISPLAY_STATE.INACTIVE):
+        if self.map_properties and self.map_properties.visible:
             self.map_properties.handle_event(event, command)
 
         mouse_pos = self.system.input.get_mouse_pos()
@@ -49,6 +68,7 @@ class EventHandler:
         # Global editor commands.
         if command == "save_project":
             self.save()
+            self.map_properties.submit()
             return
         if command == "maximize_canvas" and not self.canvas_fullscreen:
             self.canvas_fullscreen = True
@@ -90,7 +110,7 @@ class EventHandler:
         # World/canvas mouse interaction.
         
         if event.type == self.system.input.mouse_button_down():
-
+            
             if event.button != 1:
                 return
 
@@ -98,28 +118,33 @@ class EventHandler:
             if self.toolbar_dropdown_state.is_state(
                 TOOLBAR_DROPDOWN_DISPLAY_STATE.ACTIVE
             ):
-
+                
                 dropdown_ui = self.dropdown_ui_controller.get_active_ui()
 
-                # Check whether the click is inside the dropdown.
-                inside_dropdown = any(
-                    child.rect.collidepoint(event.pos)
-                    for child in dropdown_ui.children
-                )
+                if dropdown_ui:
 
-                if inside_dropdown:
+                    # Check whether the click is inside the dropdown.
+                    inside_dropdown = any(
+                        child.rect.collidepoint(event.pos)
+                        for child in dropdown_ui.children
+                    )
 
-                    # Let the dropdown process its own button click.
-                    self.dropdown_ui_controller.handle_event(event)
+                    if inside_dropdown:
+
+                        # Let the dropdown process its own button click.
+                        self.dropdown_ui_controller.handle_event(event)
+
+                        return
+
+                    # Click wasn't inside the dropdown.
+                    self.toolbar_dropdown_state.set_state(
+                        TOOLBAR_DROPDOWN_DISPLAY_STATE.INACTIVE
+                    )
+
+                    self.dropdown_ui_controller.clear()
 
                     return
-
-                # Click wasn't inside the dropdown.
-                self.toolbar_dropdown_state.set_state(
-                    TOOLBAR_DROPDOWN_DISPLAY_STATE.INACTIVE
-                )
-
-                self.dropdown_ui_controller.clear()
+                    
 
             # MAIN TOOLBAR HANDLING
             active_ui = self.distant_realms.ui_controller.get_active_ui()
@@ -130,57 +155,89 @@ class EventHandler:
 
                 if child.rect.collidepoint(event.pos):
 
-                    if child.id == "file_button":
+                    if self.toolbar_dropdown_state.is_state(TOOLBAR_DROPDOWN_DISPLAY_STATE.INACTIVE):
 
-                        self.toolbar_dropdown_state.set_state(
-                            TOOLBAR_DROPDOWN_DISPLAY_STATE.ACTIVE
-                        )
+                        if child.id == "file_button":
 
-                        self.dropdown_ui_controller.show_ui("file_dropdown")
+                            self.toolbar_dropdown_state.set_state(
+                                TOOLBAR_DROPDOWN_DISPLAY_STATE.ACTIVE
+                            )
 
-                        return
-                    elif child.id == "edit_button":
+                            self.dropdown_ui_controller.show_ui("file_dropdown")
 
-                        self.toolbar_dropdown_state.set_state(
-                            TOOLBAR_DROPDOWN_DISPLAY_STATE.ACTIVE
-                        )
+                            return
+                        elif child.id == "edit_button":
 
-                        self.dropdown_ui_controller.show_ui("edit_dropdown")
+                            self.toolbar_dropdown_state.set_state(
+                                TOOLBAR_DROPDOWN_DISPLAY_STATE.ACTIVE
+                            )
 
-                        return
-                    elif child.id == "world_button":
+                            self.dropdown_ui_controller.show_ui("edit_dropdown")
+
+                            return
+                        elif child.id == "world_button":
+                            
+                            self.toolbar_dropdown_state.set_state(
+                                TOOLBAR_DROPDOWN_DISPLAY_STATE.ACTIVE
+                            )
+
+                            self.dropdown_ui_controller.show_ui("world_dropdown")
+
+                            return
+
+                        elif child.id == "view_button":
+                            self.toolbar_dropdown_state.set_state(TOOLBAR_DROPDOWN_DISPLAY_STATE.ACTIVE)
+                            self.dropdown_ui_controller.show_ui("view_dropdown")
+                            
+                            return
                         
-                        self.toolbar_dropdown_state.set_state(
-                            TOOLBAR_DROPDOWN_DISPLAY_STATE.ACTIVE
-                        )
+                        elif child.id == "tools_button":
+                            self.toolbar_dropdown_state.set_state(TOOLBAR_DROPDOWN_DISPLAY_STATE.ACTIVE)
+                            self.dropdown_ui_controller.show_ui("tools_dropdown")
 
-                        self.dropdown_ui_controller.show_ui("world_dropdown")
+                            return
 
-                        return
+                        elif child.id == "help_button":
+                            self.toolbar_dropdown_state.set_state(TOOLBAR_DROPDOWN_DISPLAY_STATE.ACTIVE)
+                            self.dropdown_ui_controller.show_ui("help_dropdown")
+
+                            return
 
             # CANVAS HANDLING
-            if not self.canvas_rect.collidepoint(event.pos):
+            if self.toolbar_dropdown_state.is_state(TOOLBAR_DROPDOWN_DISPLAY_STATE.INACTIVE) and self.dropdown_ui_controller.get_active_ui() is None:
+                if not self.canvas_rect.collidepoint(event.pos):
+                    self.clear_selection()
+                    return
+
+                if self.state.is_state(WORLD_EDITOR_STATE.MAP):
+
+                    if self.cell_position is not None:
+
+                        if self.is_selection_mode():
+
+                            self.select_cell(self.cell_position)
+
+                        else:
+
+                            self.clear_selection()
+
+                            self.dragging = True
+                            self.last_painted_cell = None
+
+                            self.set_cell(self.cell_position)
+
+                            self.last_painted_cell = self.cell_position
+
+                elif self.state.is_state(WORLD_EDITOR_STATE.WORLD):
+
+                    world_x, world_y = self.get_world_position(event.pos)
+
+                    self.select_world_position(
+                        int(world_x),
+                        int(world_y)
+                    )
+            else:
                 return
-
-            if self.state.is_state(WORLD_EDITOR_STATE.MAP):
-
-                if self.cell_position is not None:
-
-                    self.dragging = True
-                    self.last_painted_cell = None
-
-                    self.set_cell(self.cell_position)
-
-                    self.last_painted_cell = self.cell_position
-
-            elif self.state.is_state(WORLD_EDITOR_STATE.WORLD):
-
-                world_x, world_y = self.get_world_position(event.pos)
-
-                self.select_world_position(
-                    int(world_x),
-                    int(world_y)
-                )
 
 
         elif event.type == self.system.input.mouse_button_up():
@@ -212,6 +269,15 @@ class EventHandler:
 
                         elif child.id == "world_button":
                             self.dropdown_ui_controller.show_ui("world_dropdown")
+                        
+                        elif child.id == "view_button":
+                            self.dropdown_ui_controller.show_ui("view_dropdown")
+                        
+                        elif child.id == "tools_button":
+                            self.dropdown_ui_controller.show_ui("tools_dropdown")
+
+                        elif child.id == "help_button":
+                            self.dropdown_ui_controller.show_ui("help_dropdown")
 
                         break
 

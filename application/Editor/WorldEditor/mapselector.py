@@ -1,3 +1,4 @@
+from systemlogging import log_error
 from core.util.colors import *
 from core.ui.widgets.button import Button
 from core.ui.widgets.label import Label
@@ -165,7 +166,7 @@ class MapSelector:
             map_filename = getattr(map, "file", None)
 
         if not map_filename:
-            print("MAP SELECTOR ERROR: Map has no filename.")
+            log_error("MAP SELECTOR ERROR: Map has no filename.")
             return
 
         if not map_filename.endswith(".map"):
@@ -200,7 +201,7 @@ class MapSelector:
             world_editor.map_deleted(map)
 
         except OSError as exception:
-            print(
+            log_error(
                 "MAP SELECTOR ERROR:",
                 f"Could not delete map: {exception}"
             )
@@ -223,7 +224,7 @@ class MapSelector:
         self.delete_buttons.clear()
         self.create_buttons()
 
-        print("MAP DELETED:", map_path)
+        log_error("MAP DELETED:", map_path)
 
     def update_button_positions(self):
         if not self.buttons:

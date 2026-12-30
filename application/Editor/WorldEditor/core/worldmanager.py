@@ -164,6 +164,8 @@ class WorldManager:
         self.distant_realms.application.util.save_project_file(self.active_filename, self.active_file)
         self.dirty = False
         print(f"Saved project file: {self.active_filename}")
+        if self.map_properties:
+            self.map_properties.submit()
 
     def reload_selected_map(self, filename=None):
 

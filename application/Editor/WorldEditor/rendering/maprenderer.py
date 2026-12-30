@@ -1,3 +1,4 @@
+from core.util.colors import *
 class MapRenderer:
 
     def render_selected_world_position(self):
@@ -94,3 +95,51 @@ class MapRenderer:
             if x + cell_size > self.cell_palette.get_width():
                 x = padding
                 y += cell_size + padding
+
+    def render_selected_cells(self):
+
+        if not self.selected_cells:
+            return
+
+        if self.selected_map is None:
+            return
+
+        map = self.selected_map
+
+        map_x, map_y = self.world_to_canvas(map.world_x, map.world_y)
+
+        map_width, map_height = self.world_size_to_canvas(
+            map.map_width,
+            map.map_height
+        )
+
+        cell_width = map_width / map.columns
+        cell_height = map_height / map.rows
+
+        inset = 2
+        border_width = 2
+
+        for column, row in self.selected_cells:
+
+            cell_x = round(map_x + column * cell_width)
+            cell_y = round(map_y + row * cell_height)
+
+            cell_right = round(map_x + (column + 1) * cell_width)
+            cell_bottom = round(map_y + (row + 1) * cell_height)
+
+            width = cell_right - cell_x
+            height = cell_bottom - cell_y
+
+            selection_rect = self.system.window.Rect(
+                cell_x + inset,
+                cell_y + inset,
+                width - inset * 2,
+                height - inset * 2
+            )
+
+            self.system.window.draw_rect(
+                self.canvas,
+                white,
+                selection_rect,
+                border_width
+            )

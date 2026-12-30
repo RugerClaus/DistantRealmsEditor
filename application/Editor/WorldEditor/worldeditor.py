@@ -5,6 +5,7 @@ from core.util.colors import *
 from core.state.SystemLayer.UI.Button.state import BUTTON_STATE
 from core.state.ApplicationLayer.Editor.WorldEditor.state import WORLD_EDITOR_STATE
 from core.state.ApplicationLayer.Editor.WorldEditor.statemanager import WorldEditorStateManager
+from core.state.ApplicationLayer.Editor.SelectionMode.statemanager import SelectionModeStateManager
 
 from core.ui.uicontroller import UIController
 
@@ -20,6 +21,7 @@ from application.Editor.WorldEditor.rendering.worldrenderer import WorldRenderer
 from application.Editor.WorldEditor.rendering.maprenderer import MapRenderer
 from application.Editor.WorldEditor.rendering.coordinaterenderer import CoordinateRenderer
 
+from application.Editor.WorldEditor.input.selectionhandler import SelectionHandler
 from application.Editor.WorldEditor.input.eventhandler import EventHandler
 from application.Editor.WorldEditor.input.coordinatehandler import CoordinateHandler
 
@@ -33,6 +35,7 @@ class WorldEditor(
     MapRenderer,
     CoordinateRenderer,
     EventHandler,
+    SelectionHandler,
     CoordinateHandler,
     EditorLayout
 ):
@@ -48,6 +51,9 @@ class WorldEditor(
         self.state = WorldEditorStateManager()
         self.dropdown_ui_controller = UIController(self.system, self.distant_realms.ui)
         self.toolbar_dropdown_state = ToolbarDropdownDisplayStateManager()
+        self.selection_mode_state = SelectionModeStateManager()
+
+        
 
         self.system.input.CommandModule.sequences["save_project"] = [
             self.system.input.keys.l_ctrl_key(),
@@ -99,6 +105,8 @@ class WorldEditor(
 
         self.dirty = False
 
+        self.selected_cells = set()
+
         self.distant_realms.ui_controller.show_ui("world_editor_controls")
 
         self.coordinate_font = 20
@@ -137,6 +145,10 @@ class WorldEditor(
         self.ui_updated = True
 
     def update(self):
+        self.update_selection_mode()
+
+        self.update_mouse_coordinates()
+
         if self.map_creator.visible:
             self.map_creator.update()
 
@@ -178,6 +190,7 @@ class WorldEditor(
             elif self.state.is_state(WORLD_EDITOR_STATE.MAP):
                 self.render_selected_world_position()
                 self.render_hovered_cell()
+                self.render_selected_cells()
 
             self.distant_realms.system.window.blit(self.canvas, self.canvas_rect)
 
@@ -208,6 +221,7 @@ class WorldEditor(
             self.map_creator.draw()
 
         if self.coordinate_display and not self.canvas_fullscreen:
+
             self.render_coordinate_display(
                 self.canvas_position,
                 self.world_position,

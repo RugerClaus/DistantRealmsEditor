@@ -1,0 +1,120 @@
+{
+    "type": "menu",
+    "name": "TOOLS_DROPDOWN",
+    "elements": [
+        {
+            "id": "cell_picker",
+            "type": "button",
+            "font": "default",
+            "text": "Cell Picker",
+            "position": [
+                0.165,
+                0.047400000000000005
+            ],
+            "font_size": 19,
+            "action": "open_cell_picker_modal",
+            "styles": {
+                "idle": {
+                    "background": [
+                        40,
+                        40,
+                        40
+                    ],
+                    "border": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "border_width": 0,
+                    "border_radius": 0,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 2
+                },
+                "hover": {
+                    "background": [
+                        60,
+                        60,
+                        200
+                    ],
+                    "border": [
+                        200,
+                        20,
+                        20
+                    ],
+                    "border_width": 0,
+                    "border_radius": 0,
+                    "text_color": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "padding": 2
+                },
+                "press": {
+                    "background": [
+                        20,
+                        20,
+                        20
+                    ],
+                    "border": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "border_width": 2,
+                    "border_radius": 8,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 5
+                },
+                "disable": {
+                    "background": [
+                        20,
+                        20,
+                        20
+                    ],
+                    "border": [
+                        100,
+                        100,
+                        100
+                    ],
+                    "border_width": 2,
+                    "border_radius": 8,
+                    "text_color": [
+                        100,
+                        100,
+                        100
+                    ],
+                    "padding": 5
+                },
+                "focused": {
+                    "background": [
+                        40,
+                        40,
+                        40
+                    ],
+                    "border": [
+                        0,
+                        255,
+                        255
+                    ],
+                    "border_width": 3,
+                    "border_radius": 8,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 5
+                }
+            }
+        }
+    ]
+}

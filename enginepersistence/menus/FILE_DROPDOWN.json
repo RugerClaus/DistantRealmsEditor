@@ -3,16 +3,16 @@
     "name": "FILE_DROPDOWN",
     "elements": [
         {
-            "id": "test_button",
+            "id": "file_dropdown_save_button",
             "type": "button",
             "font": "default",
-            "text": "Test",
+            "text": "Save",
             "position": [
                 0.02,
                 0.05
             ],
             "font_size": 19,
-            "action": "print_test",
+            "action": "save_world_editor_progress",
             "styles": {
                 "idle": {
                     "background": [
@@ -52,7 +52,7 @@
                         30,
                         30
                     ],
-                    "padding": 5
+                    "padding": 2
                 },
                 "press": {
                     "background": [
@@ -166,7 +166,7 @@
                         0,
                         0
                     ],
-                    "padding": 5
+                    "padding": 2
                 },
                 "press": {
                     "background": [

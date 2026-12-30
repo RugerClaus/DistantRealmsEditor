@@ -2,8 +2,8 @@ import platform
 
 config = {
     "TITLE": "Distant Realms Editor -",
-    "VERSION": "0.1.0-alpha",
-    "FRAMEWORK VERSION": "0.8.0-alpha",
+    "VERSION": "0.2.0-alpha",
+    "FRAMEWORK VERSION": "0.9.0-alpha",
     "OS": platform.system(),
     "OSV": platform.version(),
     "OSR": platform.release(),
@@ -57,6 +57,9 @@ config = {
         "rectpulse": "shaders/rectpulse.glsl",
         "fcellshader": "shaders/fcellshader.glsl",
         "roundedrectf": "shaders/roundedrectf.glsl",
-        "roundedrectv": "shaders/roundedrectv.glsl"
+        "roundedrectv": "shaders/roundedrectv.glsl",
+        #scrollable text src files
+        "console_output": "logs/console.log",
+        "changelog.txt": "changelog.txt"
     }
 }

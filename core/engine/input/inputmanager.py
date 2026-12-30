@@ -46,6 +46,9 @@ class InputManager:
     def keydown(self):
         return self.system.backend.pygame.KEYDOWN
 
+    def keyup(self):
+        return self.system.backend.pygame.KEYUP
+
     def quit_event(self):
         return self.system.backend.pygame.QUIT
     

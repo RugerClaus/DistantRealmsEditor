@@ -1,7 +1,11 @@
+import webbrowser
 from core.state.ApplicationLayer.Editor.state import EDITOR_STATE
 class Navigation:
     def __init__(self,distant_realms):
         self.distant_realms = distant_realms
+
+    def open_bug_reporter_on_website(self):
+        webbrowser.open("https://drinteractive.net/DREditor/Report_A_Bug.html")
 
     def main_menu(self):
         editor = self.distant_realms.application.editor

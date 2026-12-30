@@ -52,7 +52,7 @@
                         30,
                         30
                     ],
-                    "padding": 5
+                    "padding": 2
                 },
                 "press": {
                     "background": [
@@ -166,7 +166,7 @@
                         0,
                         0
                     ],
-                    "padding": 5
+                    "padding": 2
                 },
                 "press": {
                     "background": [

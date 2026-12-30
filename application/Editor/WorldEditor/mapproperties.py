@@ -1,3 +1,4 @@
+from systemlogging import log_error, log_event
 from core.util.colors import *
 from core.ui.uicontroller import UIController
 from core.ui.type import COMPOSABLE
@@ -192,7 +193,7 @@ class MapProperties:
             if hasattr(form, "set_error"):
                 form.set_error(message)
 
-            print("MAP PROPERTIES ERROR:", message)
+            log_error("MAP PROPERTIES ERROR:", message)
 
         def parse_int(value, name):
             try:
@@ -326,6 +327,6 @@ class MapProperties:
         world_editor.dirty = False
         world_editor.reload_selected_map(filename)
 
-        print("MAP PROPERTIES UPDATED:", filename)
+        log_event("MAP PROPERTIES UPDATED:", filename)
 
         return world_map

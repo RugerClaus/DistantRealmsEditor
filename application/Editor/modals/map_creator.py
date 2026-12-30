@@ -52,6 +52,7 @@ class MapCreator:
 
         if self.ui_controller.show_ui("map_creator_form"):
             self.ui_controller.scale()
+            self.world_editor.dropdown_ui_controller.clear()
 
         self.visible = True
 

@@ -5,6 +5,7 @@ class CoordinateRenderer:
 
     def render_coordinate_display(self, canvas_position=None, world_position=None, map_position=None, cell_position=None):
         self.coordinate_display.fill(light_gray)
+        
 
         canvas_text = "---"
         world_text = "---"
@@ -35,3 +36,4 @@ class CoordinateRenderer:
         surface = self.system.font.get_font(self.coordinate_font).render(text, True, black)
         text_rect = surface.get_rect(center=(self.coordinate_display.get_width() // 2, self.coordinate_display.get_height() // 2))
         self.coordinate_display.blit(surface, text_rect)
+        self.system.window.mark_surface_dirty(self.coordinate_display)
