@@ -214,5 +214,6 @@ if [ "$DEPLOY" = true ]; then
 else
   echo "Skipping deployment."
 fi
-
+printf "true" > environment/dev
 echo "Build completed."
+
