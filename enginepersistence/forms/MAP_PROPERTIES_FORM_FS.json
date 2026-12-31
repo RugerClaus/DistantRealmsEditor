@@ -7,7 +7,7 @@
             "id": "filename",
             "field": "filename",
             "position": [
-                0.95,
+                0.94,
                 0.08
             ],
             "dimensions": [
@@ -23,7 +23,7 @@
             "type": "label",
             "text": "File Name:",
             "position": [
-                0.95,
+                0.94,
                 0.05
             ],
             "font_size": 17,
@@ -38,7 +38,7 @@
             "id": "layer_z_position",
             "field": "layer_z_position",
             "position": [
-                0.95,
+                0.94,
                 0.14
             ],
             "dimensions": [
@@ -54,7 +54,7 @@
             "type": "label",
             "text": "Z Index (depth):",
             "position": [
-                0.95,
+                0.94,
                 0.11
             ],
             "font_size": 17,
@@ -69,7 +69,7 @@
             "id": "velocity_x",
             "field": "velocity_x",
             "position": [
-                0.95,
+                0.94,
                 0.2
             ],
             "dimensions": [
@@ -85,7 +85,7 @@
             "type": "label",
             "text": "Velocity X:",
             "position": [
-                0.95,
+                0.94,
                 0.17
             ],
             "font_size": 17,
@@ -100,7 +100,7 @@
             "type": "label",
             "text": "Camera Follow X:",
             "position": [
-                0.95,
+                0.94,
                 0.47
             ],
             "font_size": 17,
@@ -115,7 +115,7 @@
             "id": "velocity_y",
             "field": "velocity_y",
             "position": [
-                0.95,
+                0.94,
                 0.26
             ],
             "dimensions": [
@@ -131,7 +131,7 @@
             "type": "label",
             "text": "Velocity Y:",
             "position": [
-                0.95,
+                0.94,
                 0.23
             ],
             "font_size": 17,
@@ -146,7 +146,7 @@
             "type": "label",
             "text": "Camera Follow Y:",
             "position": [
-                0.95,
+                0.94,
                 0.53
             ],
             "font_size": 17,
@@ -161,7 +161,7 @@
             "type": "label",
             "text": "Wrap X:",
             "position": [
-                0.95,
+                0.94,
                 0.59
             ],
             "font_size": 17,
@@ -176,7 +176,7 @@
             "type": "label",
             "text": "Wrap Y:",
             "position": [
-                0.95,
+                0.94,
                 0.65
             ],
             "font_size": 17,
@@ -191,8 +191,8 @@
             "id": "world_x",
             "field": "world_x",
             "position": [
-                0.95,
-                0.32
+                0.94,
+                0.3215
             ],
             "dimensions": [
                 0.075,
@@ -207,7 +207,7 @@
             "type": "label",
             "text": "World X:",
             "position": [
-                0.95,
+                0.94,
                 0.29
             ],
             "font_size": 17,
@@ -222,7 +222,7 @@
             "id": "world_y",
             "field": "world_y",
             "position": [
-                0.95,
+                0.94,
                 0.38
             ],
             "dimensions": [
@@ -238,7 +238,7 @@
             "type": "label",
             "text": "World Y:",
             "position": [
-                0.95,
+                0.94,
                 0.35
             ],
             "font_size": 17,
@@ -254,7 +254,7 @@
             "font": "default",
             "text": "Apply",
             "position": [
-                0.95,
+                0.94,
                 0.72
             ],
             "font_size": 20,
@@ -374,11 +374,11 @@
             ],
             "selected_option": "16x9",
             "position": [
-                0.95,
+                0.94,
                 0.44
             ],
             "font_size": 15,
-            "width": 0.08,
+            "width": 0.07,
             "height": 0.025,
             "padding": 10,
             "field": "dimensions"
@@ -388,7 +388,7 @@
             "type": "label",
             "text": "Dimensions:",
             "position": [
-                0.95,
+                0.94,
                 0.41
             ],
             "font_size": 17,
@@ -407,7 +407,7 @@
             ],
             "selected_option": "True",
             "position": [
-                0.95,
+                0.94,
                 0.68
             ],
             "font_size": 15,
@@ -425,7 +425,7 @@
             ],
             "selected_option": "True",
             "position": [
-                0.95,
+                0.94,
                 0.62
             ],
             "font_size": 15,
@@ -443,8 +443,8 @@
             ],
             "selected_option": "True",
             "position": [
-                0.95,
-                0.56
+                0.94,
+                0.5644
             ],
             "font_size": 15,
             "width": 0.07,
@@ -461,7 +461,7 @@
             ],
             "selected_option": "True",
             "position": [
-                0.95,
+                0.94,
                 0.5
             ],
             "font_size": 15,

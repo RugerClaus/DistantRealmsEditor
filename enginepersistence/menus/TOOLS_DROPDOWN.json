@@ -3,16 +3,16 @@
     "name": "TOOLS_DROPDOWN",
     "elements": [
         {
-            "id": "cell_picker",
+            "id": "test_button",
             "type": "button",
             "font": "default",
-            "text": "Cell Picker",
+            "text": "Test",
             "position": [
-                0.165,
-                0.047400000000000005
+                0.1525,
+                0.045899999999999996
             ],
             "font_size": 19,
-            "action": "open_cell_picker_modal",
+            "action": "",
             "styles": {
                 "idle": {
                     "background": [

@@ -25,6 +25,12 @@ class EditorLayout:
         self.palette_y = 0.03
         self.palette_w = 0.25
         self.palette_h = 0.5
+    
+    def load_cell_palette_full(self):
+        self.palette_x = 0.98
+        self.palette_y = 0.03
+        self.palette_w = 0.02
+        self.palette_h = 0.5
 
     def load_options(self):
         self.options_x = 0.75

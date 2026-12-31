@@ -1,0 +1,477 @@
+{
+    "type": "menu",
+    "name": "EDITOR_TOOLBAR",
+    "elements": [
+        {
+            "id": "draw_mode_button",
+            "type": "button",
+            "font": "default",
+            "text": "Draw",
+            "position": [
+                0.455,
+                0.015
+            ],
+            "font_size": 20,
+            "action": "set_editor_draw_mode",
+            "styles": {
+                "idle": {
+                    "background": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "border": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "border_width": 0,
+                    "border_radius": 0,
+                    "text_color": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "padding": 0
+                },
+                "hover": {
+                    "background": [
+                        60,
+                        60,
+                        255
+                    ],
+                    "border": [
+                        200,
+                        20,
+                        20
+                    ],
+                    "border_width": 0,
+                    "border_radius": 0,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 0
+                },
+                "press": {
+                    "background": [
+                        20,
+                        20,
+                        20
+                    ],
+                    "border": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "border_width": 2,
+                    "border_radius": 8,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 5
+                },
+                "disable": {
+                    "background": [
+                        20,
+                        20,
+                        20
+                    ],
+                    "border": [
+                        100,
+                        100,
+                        100
+                    ],
+                    "border_width": 2,
+                    "border_radius": 8,
+                    "text_color": [
+                        100,
+                        100,
+                        100
+                    ],
+                    "padding": 5
+                },
+                "focused": {
+                    "background": [
+                        40,
+                        40,
+                        40
+                    ],
+                    "border": [
+                        0,
+                        255,
+                        255
+                    ],
+                    "border_width": 3,
+                    "border_radius": 8,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 5
+                }
+            }
+        },
+        {
+            "id": "select_mode_button",
+            "type": "button",
+            "font": "default",
+            "text": "Select",
+            "position": [
+                0.49,
+                0.015
+            ],
+            "font_size": 20,
+            "action": "set_editor_select_mode",
+            "styles": {
+                "idle": {
+                    "background": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "border": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "border_width": 0,
+                    "border_radius": 0,
+                    "text_color": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "padding": 0
+                },
+                "hover": {
+                    "background": [
+                        60,
+                        60,
+                        255
+                    ],
+                    "border": [
+                        200,
+                        20,
+                        20
+                    ],
+                    "border_width": 0,
+                    "border_radius": 0,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 0
+                },
+                "press": {
+                    "background": [
+                        20,
+                        20,
+                        20
+                    ],
+                    "border": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "border_width": 2,
+                    "border_radius": 8,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 5
+                },
+                "disable": {
+                    "background": [
+                        20,
+                        20,
+                        20
+                    ],
+                    "border": [
+                        100,
+                        100,
+                        100
+                    ],
+                    "border_width": 2,
+                    "border_radius": 8,
+                    "text_color": [
+                        100,
+                        100,
+                        100
+                    ],
+                    "padding": 5
+                },
+                "focused": {
+                    "background": [
+                        40,
+                        40,
+                        40
+                    ],
+                    "border": [
+                        0,
+                        255,
+                        255
+                    ],
+                    "border_width": 3,
+                    "border_radius": 8,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 5
+                }
+            }
+        },
+        {
+            "id": "erase_mode_button",
+            "type": "button",
+            "font": "default",
+            "text": "Erase",
+            "position": [
+                0.525,
+                0.015
+            ],
+            "font_size": 20,
+            "action": "set_editor_erase_mode",
+            "styles": {
+                "idle": {
+                    "background": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "border": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "border_width": 0,
+                    "border_radius": 0,
+                    "text_color": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "padding": 0
+                },
+                "hover": {
+                    "background": [
+                        60,
+                        60,
+                        255
+                    ],
+                    "border": [
+                        200,
+                        20,
+                        20
+                    ],
+                    "border_width": 0,
+                    "border_radius": 0,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 0
+                },
+                "press": {
+                    "background": [
+                        20,
+                        20,
+                        20
+                    ],
+                    "border": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "border_width": 2,
+                    "border_radius": 8,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 5
+                },
+                "disable": {
+                    "background": [
+                        20,
+                        20,
+                        20
+                    ],
+                    "border": [
+                        100,
+                        100,
+                        100
+                    ],
+                    "border_width": 2,
+                    "border_radius": 8,
+                    "text_color": [
+                        100,
+                        100,
+                        100
+                    ],
+                    "padding": 5
+                },
+                "focused": {
+                    "background": [
+                        40,
+                        40,
+                        40
+                    ],
+                    "border": [
+                        0,
+                        255,
+                        255
+                    ],
+                    "border_width": 3,
+                    "border_radius": 8,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 5
+                }
+            }
+        },
+        {
+            "id": "move_mode_button",
+            "type": "button",
+            "font": "default",
+            "text": "Move",
+            "position": [
+                0.5589999999999999,
+                0.015
+            ],
+            "font_size": 20,
+            "action": "set_editor_move_mode",
+            "styles": {
+                "idle": {
+                    "background": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "border": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "border_width": 0,
+                    "border_radius": 0,
+                    "text_color": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "padding": 0
+                },
+                "hover": {
+                    "background": [
+                        60,
+                        60,
+                        255
+                    ],
+                    "border": [
+                        200,
+                        20,
+                        20
+                    ],
+                    "border_width": 0,
+                    "border_radius": 0,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 0
+                },
+                "press": {
+                    "background": [
+                        20,
+                        20,
+                        20
+                    ],
+                    "border": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "border_width": 2,
+                    "border_radius": 8,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 5
+                },
+                "disable": {
+                    "background": [
+                        20,
+                        20,
+                        20
+                    ],
+                    "border": [
+                        100,
+                        100,
+                        100
+                    ],
+                    "border_width": 2,
+                    "border_radius": 8,
+                    "text_color": [
+                        100,
+                        100,
+                        100
+                    ],
+                    "padding": 5
+                },
+                "focused": {
+                    "background": [
+                        40,
+                        40,
+                        40
+                    ],
+                    "border": [
+                        0,
+                        255,
+                        255
+                    ],
+                    "border_width": 3,
+                    "border_radius": 8,
+                    "text_color": [
+                        255,
+                        255,
+                        255
+                    ],
+                    "padding": 5
+                }
+            }
+        },
+        {
+            "id": "editor_toolbar_label",
+            "type": "label",
+            "text": "Editor Toolbar:",
+            "position": [
+                0.39,
+                0.015
+            ],
+            "font_size": 25,
+            "color": [
+                255,
+                0,
+                0
+            ]
+        }
+    ]
+}

@@ -3,5 +3,7 @@ Development version Alpha 0.2.0 - 2026-12-30
 - Added dropdown menus for the top toolbar of the world editor
 - Modularized world editor into multiple subsystems
 - Added multiple ways to save world editor
-- Began adding infrastructure for selecting individual cells as a group 
-- Began infrastructure for gui manipulation (copying, pasting, transforms, etc...)
+- Added an Editor Tool selection of modes to handle modes
+- Added draw mode
+- Added select mode for both drag selecting a rectangular grouping of cells or individually selecting them
+- Added toolbar for selecting editor tool modes (Draw, Select, Move, Erase)

@@ -16,12 +16,21 @@ class CoordinateHandler:
         )
 
     def get_world_cell(self, mouse_pos):
-        world_x, world_y = self.get_world_position(mouse_pos)
-        column = int(world_x)
-        row = int(world_y)
-        if column < self.editor_world.view_x or column >= self.editor_world.view_x + self.editor_world.view_width or row < self.editor_world.view_y or row >= self.editor_world.view_y + self.editor_world.view_height:
+        if self.selected_map is None:
             return None
+        local_x, local_y = self.get_canvas_position(mouse_pos)
+        map_x, map_y = self.world_to_canvas(self.selected_map.world_x,self.selected_map.world_y)
+        map_width, map_height = self.world_size_to_canvas(self.selected_map.map_width,self.selected_map.map_height)
+        relative_x = local_x - map_x
+        relative_y = local_y - map_y
+        if relative_x < 0 or relative_y < 0:
+            return None
+        if relative_x >= map_width or relative_y >= map_height:
+            return None
+        column = int(relative_x / map_width * self.selected_map.columns)
+        row = int(relative_y / map_height * self.selected_map.rows)
         return column, row
+
 
     def world_to_canvas(self, world_x, world_y):
         x = (world_x - self.canvas_view_x) / self.canvas_view_width * self.canvas.get_width()

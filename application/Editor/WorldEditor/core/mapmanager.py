@@ -66,3 +66,15 @@ class MapManager:
 
         if self.map_properties:
             self.map_properties.hide()
+
+    def get_cell_id(self, cell_position):
+
+        if self.selected_map is None:
+            return None
+
+        if cell_position is None:
+            return None
+
+        column, row = cell_position
+
+        return self.selected_map.get_cell(column, row)

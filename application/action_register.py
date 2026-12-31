@@ -48,6 +48,12 @@ class ActionRegistrar:
         self.distant_realms.actions.register("save_and_quit_cellmap_editor", lambda: self.distant_realms.application.navigation.save_and_quit_cme())
         self.distant_realms.actions.register("save_world_editor_progress",lambda: self.distant_realms.application.editor.save())
 
+        #world editor toolbar
+        self.distant_realms.actions.register("set_editor_draw_mode",lambda: self.distant_realms.application.editor.set_draw_mode())
+        self.distant_realms.actions.register("set_editor_select_mode",lambda: self.distant_realms.application.editor.set_select_mode())
+        self.distant_realms.actions.register("set_editor_erase_mode",lambda: self.distant_realms.application.editor.set_erase_mode())
+        self.distant_realms.actions.register("set_editor_move_mode",lambda: self.distant_realms.application.editor.set_move_mode())
+
         self.distant_realms.actions.register("open_settings", lambda: self.distant_realms.ui_controller.show_ui("editor_settings_root"))
         self.distant_realms.actions.register("audio_settings", lambda: self.distant_realms.ui_controller.show_ui("editor_audio_settings"))
 

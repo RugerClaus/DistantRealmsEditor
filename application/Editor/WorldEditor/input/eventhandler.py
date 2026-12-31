@@ -1,6 +1,6 @@
 from core.state.ApplicationLayer.Editor.WorldEditor.Toolbar.state import TOOLBAR_DROPDOWN_DISPLAY_STATE
 from core.state.ApplicationLayer.Editor.WorldEditor.state import WORLD_EDITOR_STATE
-from core.state.ApplicationLayer.Editor.SelectionMode.state import SELECTION_MODE_STATE
+from core.state.ApplicationLayer.Editor.EditorTool.state import EDITOR_TOOL
 from core.ui.type import WIDGET
 
 
@@ -11,15 +11,14 @@ class EventHandler:
         if self.canvas_fullscreen:
             self.distant_realms.ui_controller.show_ui("world_editor_controls_fs")
             self.load_canvas_full()
-            self.cell_picker.visible = False
+            self.load_cell_palette_full()
             self.reset_world_canvas() 
             self.update_ui()
             self.scale()
         else:
-            self.distant_realms.ui_controller.show_ui("world_editor_controls_fs")
-            self.load_canvas()
-            self.cell_picker.visible = False
             self.distant_realms.ui_controller.show_ui("world_editor_controls")
+            self.load_canvas()
+            self.load_cell_palette()
             self.reset_world_canvas() 
             self.update_ui()
             self.scale()
@@ -27,6 +26,9 @@ class EventHandler:
     def handle_event(self, event, command):
 
         self.distant_realms.ui_controller.handle_event(event)
+
+        if self.state.is_state(WORLD_EDITOR_STATE.MAP):
+            self.editor_tool_ui_controller.handle_event(event)
 
         if self.map_creator.visible:
 
@@ -59,11 +61,15 @@ class EventHandler:
             self.world_position = self.get_world_position(mouse_pos)
             self.map_position = self.get_world_cell(mouse_pos)
 
+            self.cell_position = self.map_position
+
         else:
 
             self.canvas_position = None
             self.world_position = None
             self.map_position = None
+            self.cell_position = None
+
 
         # Global editor commands.
         if command == "save_project":
@@ -74,7 +80,7 @@ class EventHandler:
             self.canvas_fullscreen = True
             self.distant_realms.ui_controller.show_ui("world_editor_controls_fs")
             self.reset_world_canvas()
-            self.cell_picker.visible = False
+            self.load_cell_palette_full()
             self.load_canvas_full()
             self.update_ui()
             self.scale()
@@ -84,16 +90,42 @@ class EventHandler:
         if command == "normal_canvas" and self.canvas_fullscreen:
             self.canvas_fullscreen = False
             self.distant_realms.ui_controller.show_ui("world_editor_controls")
-            self.cell_picker.visible = True
+            self.load_cell_palette()
             self.reset_world_canvas()
             self.load_canvas()
             self.update_ui()
             self.scale()
             print("minimizing canvas")
             return
+    
+        if command == "copy_selected_cells":
+            self.copy_cells()
+
+        if command == "cut_selected_cells":
+            self.cut_cells()
+
+        if command == "paste_selected_cells":
+            if self.state.is_state(WORLD_EDITOR_STATE.MAP):
+
+                if self.canvas_rect.collidepoint(
+                    self.system.input.get_mouse_pos()
+                ):
+
+                    target_position = self.get_world_cell(
+                        self.system.input.get_mouse_pos()
+                    )
+
+                else:
+
+                    target_position = (0, 0)
+
+                if target_position is not None:
+                    self.paste_cells(target_position)
+
+
 
         # Cell picker remains independently interactive.
-        if self.cell_picker and self.cell_picker.visible:
+        if self.cell_picker:
             self.cell_picker.handle_event(event,command)
 
         # Map selector remains independently interactive.
@@ -204,29 +236,75 @@ class EventHandler:
                             return
 
             # CANVAS HANDLING
-            if self.toolbar_dropdown_state.is_state(TOOLBAR_DROPDOWN_DISPLAY_STATE.INACTIVE) and self.dropdown_ui_controller.get_active_ui() is None:
+            if (
+                self.toolbar_dropdown_state.is_state(
+                    TOOLBAR_DROPDOWN_DISPLAY_STATE.INACTIVE
+                )
+                and self.dropdown_ui_controller.get_active_ui() is None
+            ):
+
                 if not self.canvas_rect.collidepoint(event.pos):
                     self.clear_selection()
                     return
 
                 if self.state.is_state(WORLD_EDITOR_STATE.MAP):
 
-                    if self.cell_position is not None:
+                    if self.cell_position is None:
+                        return
 
-                        if self.is_selection_mode():
+                    # INDIVIDUAL CELL SELECTION
+                    if self.editor_tool_state.is_state(EDITOR_TOOL.SELECT):
 
-                            self.select_cell(self.cell_position)
+                        shift_keys = (
+                            self.system.input.keys.left_shift_key(),
+                            self.system.input.keys.right_shift_key()
+                        )
+
+                        shift_pressed = any(
+                            self.system.input.is_pressed(key)
+                            for key in shift_keys
+                        )
+
+                        if shift_pressed:
+
+                            cell_id = self.get_cell_id(self.cell_position)
+
+                            if cell_id is not None:
+                                self.select_cell(cell_id, self.cell_position)
 
                         else:
+                            self.begin_drag_selection(self.cell_position)
+                        
+                        if self.selected_cells and not self.drag_selecting:
+                            self.selected_cells.clear()
 
-                            self.clear_selection()
 
-                            self.dragging = True
-                            self.last_painted_cell = None
+                    # DRAWING
+                    elif self.editor_tool_state.is_state(EDITOR_TOOL.DRAW):
 
-                            self.set_cell(self.cell_position)
+                        self.clear_selection()
 
-                            self.last_painted_cell = self.cell_position
+                        self.dragging = True
+                        self.last_painted_cell = None
+
+                        self.set_cell(self.cell_position)
+
+                        self.last_painted_cell = self.cell_position
+
+                    elif self.editor_tool_state.is_state(EDITOR_TOOL.ERASE):
+
+                        self.dragging = True
+                        self.last_painted_cell = None
+
+                        self.selected_map.set_cell(
+                            self.cell_position[0],
+                            self.cell_position[1],
+                            0
+                        )
+
+                        self.last_painted_cell = self.cell_position
+                        self.dirty = True
+
 
                 elif self.state.is_state(WORLD_EDITOR_STATE.WORLD):
 
@@ -236,13 +314,15 @@ class EventHandler:
                         int(world_x),
                         int(world_y)
                     )
-            else:
-                return
+
 
 
         elif event.type == self.system.input.mouse_button_up():
 
             if event.button == 1:
+                
+                if self.editor_tool_state.is_state(EDITOR_TOOL.SELECT):
+                    self.finish_drag_selection()
 
                 self.dragging = False
                 self.drag_offset = None
@@ -282,25 +362,49 @@ class EventHandler:
                         break
 
                 return
+            
+            # RECTANGULAR SELECTION
+            if self.drag_select_candidate:
 
-            # Normal canvas mouse movement.
-            if self.canvas_position is None:
-                return
+                position = self.get_world_cell(event.pos)
 
-            if not self.dragging:
-                return
+                self.update_drag_selection(position)
 
-            if not self.state.is_state(WORLD_EDITOR_STATE.MAP):
-                return
+                if self.drag_selecting:
+                    return
 
-            if self.cell_position is None:
-                return
 
-            if self.cell_position == self.last_painted_cell:
-                return
+            # DRAWING
+            if self.editor_tool_state.is_state(EDITOR_TOOL.DRAW) or self.editor_tool_state.is_state(EDITOR_TOOL.ERASE):
 
-            self.set_cell(self.cell_position)
-            self.last_painted_cell = self.cell_position
+                if self.canvas_position is None:
+                    return
+
+                if not self.dragging:
+                    return
+
+                if not self.state.is_state(WORLD_EDITOR_STATE.MAP):
+                    return
+
+                if self.cell_position is None:
+                    return
+
+                if self.cell_position == self.last_painted_cell:
+                    return
+
+                if self.editor_tool_state.is_state(EDITOR_TOOL.DRAW):
+                    self.set_cell(self.cell_position)
+
+                elif self.editor_tool_state.is_state(EDITOR_TOOL.ERASE):
+                    self.selected_map.set_cell(
+                        self.cell_position[0],
+                        self.cell_position[1],
+                        0
+                    )
+                    self.dirty = True
+
+
+                self.last_painted_cell = self.cell_position
 
 
         elif event.type == self.system.input.keydown():
@@ -313,3 +417,7 @@ class EventHandler:
                             TOOLBAR_DROPDOWN_DISPLAY_STATE.INACTIVE
                         )
                         self.dropdown_ui_controller.clear()
+
+                if event.key == self.system.input.keys.delete_key():
+                    if self.selected_cells:
+                        self.delete_selected_cells()

@@ -5,7 +5,7 @@ from core.util.colors import *
 from core.state.SystemLayer.UI.Button.state import BUTTON_STATE
 from core.state.ApplicationLayer.Editor.WorldEditor.state import WORLD_EDITOR_STATE
 from core.state.ApplicationLayer.Editor.WorldEditor.statemanager import WorldEditorStateManager
-from core.state.ApplicationLayer.Editor.SelectionMode.statemanager import SelectionModeStateManager
+from core.state.ApplicationLayer.Editor.EditorTool.statemanager import EditorToolStateManager
 
 from core.ui.uicontroller import UIController
 
@@ -25,6 +25,7 @@ from application.Editor.WorldEditor.input.selectionhandler import SelectionHandl
 from application.Editor.WorldEditor.input.eventhandler import EventHandler
 from application.Editor.WorldEditor.input.coordinatehandler import CoordinateHandler
 
+from application.Editor.WorldEditor.input.editortoolbarhandler import EditorToolbarHandler
 from application.Editor.WorldEditor.ui.layout import EditorLayout
 
 class WorldEditor(
@@ -34,9 +35,10 @@ class WorldEditor(
     WorldRenderer,
     MapRenderer,
     CoordinateRenderer,
-    EventHandler,
     SelectionHandler,
+    EventHandler,
     CoordinateHandler,
+    EditorToolbarHandler,
     EditorLayout
 ):
 
@@ -50,10 +52,9 @@ class WorldEditor(
         self.system = distant_realms.system
         self.state = WorldEditorStateManager()
         self.dropdown_ui_controller = UIController(self.system, self.distant_realms.ui)
+        self.editor_tool_ui_controller = UIController(self.system,self.distant_realms.ui)
         self.toolbar_dropdown_state = ToolbarDropdownDisplayStateManager()
-        self.selection_mode_state = SelectionModeStateManager()
-
-        
+        self.editor_tool_state = EditorToolStateManager()
 
         self.system.input.CommandModule.sequences["save_project"] = [
             self.system.input.keys.l_ctrl_key(),
@@ -74,6 +75,22 @@ class WorldEditor(
             self.system.input.keys.l_ctrl_key(),
             self.system.input.keys.n_key()
         ]
+
+        self.system.input.CommandModule.sequences["copy_selected_cells"] = [
+            self.system.input.keys.l_ctrl_key(),
+            self.system.input.keys.c_key()
+        ]
+
+        self.system.input.CommandModule.sequences["paste_selected_cells"] = [
+            self.system.input.keys.l_ctrl_key(),
+            self.system.input.keys.v_key()
+        ]
+
+        self.system.input.CommandModule.sequences["cut_selected_cells"] = [
+            self.system.input.keys.l_ctrl_key(),
+            self.system.input.keys.x_key()
+        ]
+
 
         self.canvas_fullscreen = False
 
@@ -105,9 +122,21 @@ class WorldEditor(
 
         self.dirty = False
 
-        self.selected_cells = set()
+        self.selected_cells = {}
+        self.copied_cells = {}
+
+        self.drag_selecting = False
+        self.drag_select_candidate = False
+
+        self.drag_select_start = None
+        self.drag_select_end = None
+
+        self.drag_select_time = 0.0
+        self.drag_select_threshold = 0.25
+
 
         self.distant_realms.ui_controller.show_ui("world_editor_controls")
+        self.editor_tool_ui_controller.show_ui("editor_toolbar")
 
         self.coordinate_font = 20
 
@@ -127,6 +156,13 @@ class WorldEditor(
 
         self.ui_updated = False
 
+        self.selection_overlay = self.system.window.make_surface(
+            self.canvas.get_width(),
+            self.canvas.get_height(),
+            alpha=True
+        )
+
+
     def update_ui(self):
         active_ui = self.distant_realms.ui_controller.get_active_ui()
 
@@ -145,8 +181,7 @@ class WorldEditor(
         self.ui_updated = True
 
     def update(self):
-        self.update_selection_mode()
-
+        
         self.update_mouse_coordinates()
 
         if self.map_creator.visible:
@@ -175,12 +210,13 @@ class WorldEditor(
             if self.map_properties:
                 if self.map_properties.visible:
                     self.map_properties.update()
-
+                    
         self.dropdown_ui_controller.update()
+        self.editor_tool_ui_controller.update()
 
     def draw(self):
         self.distant_realms.system.window.fill(white)
-
+        
         if self.canvas:
             self.canvas.fill(black)
 
@@ -188,9 +224,12 @@ class WorldEditor(
                 self.render_world()
 
             elif self.state.is_state(WORLD_EDITOR_STATE.MAP):
+                
                 self.render_selected_world_position()
                 self.render_hovered_cell()
                 self.render_selected_cells()
+                self.render_drag_selection()
+                self.editor_tool_ui_controller.draw()
 
             self.distant_realms.system.window.blit(self.canvas, self.canvas_rect)
 
