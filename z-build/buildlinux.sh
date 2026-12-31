@@ -1,4 +1,5 @@
 #!/bin/bash
+printf "false" > environment/dev
 set -e
 
 CONFIG_NAME="$1"
