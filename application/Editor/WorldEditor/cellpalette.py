@@ -24,7 +24,6 @@ class CellPalette:
         self.scroll_speed = self.cell_size + self.padding
         self.max_visible_rows = 10
         self.set_cells(self.cells)
-        self.visible = True
 
 
         self.system.input.CommandModule.sequences["toggle_visibility"] = [
@@ -48,6 +47,10 @@ class CellPalette:
         }
 
         self.rects.clear()
+
+        if self.selected_cell is None:
+            self.selected_cell = 1
+            self.editor.selected_cell = 1
 
 
         palette_width = self.editor.cell_palette.get_width()

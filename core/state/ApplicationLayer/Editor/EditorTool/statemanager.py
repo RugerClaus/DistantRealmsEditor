@@ -11,7 +11,7 @@ class EditorToolStateManager(BaseStateManager):
             EDITOR_TOOL.ERASE: [EDITOR_TOOL.DRAW,EDITOR_TOOL.SELECT,EDITOR_TOOL.MOVE]
         }
         super().__init__(
-            initial_state=EDITOR_TOOL.DRAW,
+            initial_state=EDITOR_TOOL.SELECT,
             allowed_transitions=allowed_transitions,
             log_fn=lambda old, new, state_type: log_state_transition(old, new, state_type),
             state_name="EDITOR_TOOL",

@@ -1,5 +1,6 @@
 from core.util.colors import *
 from core.state.ApplicationLayer.Editor.WorldEditor.state import WORLD_EDITOR_STATE
+from core.state.ApplicationLayer.Editor.WorldEditor.Toolbar.state import TOOLBAR_DROPDOWN_DISPLAY_STATE
 
 
 class WorldManager:
@@ -7,14 +8,19 @@ class WorldManager:
     def map_created(self, world_map):
         if world_map is None:
             return
+        
+        self.toolbar_dropdown_state.set_state(TOOLBAR_DROPDOWN_DISPLAY_STATE.INACTIVE)
 
         in_map_mode = self.state.is_state(WORLD_EDITOR_STATE.MAP)
-        self.load_world()
 
+        previous_selection = self.selected_map
+
+        self.load_world()
         map_world_x = world_map.get("world_x", 0)
         map_world_y = world_map.get("world_y", 0)
 
         same_position = hasattr(self, "selected_world_position") and self.selected_world_position == (map_world_x, map_world_y)
+
 
         if in_map_mode:
             if same_position:
@@ -51,8 +57,6 @@ class WorldManager:
 
             if self.selected_map is not None:
                 self.render_hovered_cell()
-
-        self.reset_world_canvas()
 
     def map_deleted(self, world_map):
         if world_map is None:

@@ -1,10 +1,13 @@
-from core.state.ApplicationLayer.Editor.WorldEditor.Toolbar.state import TOOLBAR_DROPDOWN_DISPLAY_STATE
-from core.state.ApplicationLayer.Editor.WorldEditor.Toolbar.statemanager import ToolbarDropdownDisplayStateManager
+
+
 from core.util.colors import *
 
 from core.state.SystemLayer.UI.Button.state import BUTTON_STATE
 from core.state.ApplicationLayer.Editor.WorldEditor.state import WORLD_EDITOR_STATE
+from core.state.ApplicationLayer.Editor.WorldEditor.Toolbar.state import TOOLBAR_DROPDOWN_DISPLAY_STATE
+from core.state.ApplicationLayer.Editor.EditorTool.state import EDITOR_TOOL
 from core.state.ApplicationLayer.Editor.WorldEditor.statemanager import WorldEditorStateManager
+from core.state.ApplicationLayer.Editor.WorldEditor.Toolbar.statemanager import ToolbarDropdownDisplayStateManager
 from core.state.ApplicationLayer.Editor.EditorTool.statemanager import EditorToolStateManager
 
 from core.ui.uicontroller import UIController
@@ -137,6 +140,7 @@ class WorldEditor(
 
         self.distant_realms.ui_controller.show_ui("world_editor_controls")
         self.editor_tool_ui_controller.show_ui("editor_toolbar")
+        self.update_editor_toolbar()
 
         self.coordinate_font = 20
 
@@ -241,10 +245,8 @@ class WorldEditor(
             self.map_selector.draw()
 
         if self.cell_palette:
-                
-
-            if self.cell_picker:
-                if self.cell_picker.visible:
+            if self.editor_tool_state.is_state(EDITOR_TOOL.DRAW):
+                if self.cell_picker:
                     self.cell_palette.fill(beige)
                     self.cell_picker.draw()
 
@@ -253,8 +255,8 @@ class WorldEditor(
                         self.cell_palette_rect
                     )
 
-            if self.cell_picker is not None:
-                self.cell_picker.tooltip.draw()
+                if self.cell_picker is not None:
+                    self.cell_picker.tooltip.draw()
 
         if self.map_creator.visible:
             self.map_creator.draw()

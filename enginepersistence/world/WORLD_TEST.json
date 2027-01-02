@@ -32,6 +32,22 @@
             "wrap_y": false,
             "world_x": 0,
             "world_y": 0
+        },
+        {
+            "file": "test.map",
+            "z": 100,
+            "velocity": [
+                0.0,
+                0.0
+            ],
+            "width": 256,
+            "height": 144,
+            "camera_follow_x": false,
+            "camera_follow_y": false,
+            "wrap_x": false,
+            "wrap_y": false,
+            "world_x": 0,
+            "world_y": 0
         }
     ]
 }

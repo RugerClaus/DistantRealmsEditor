@@ -1,7 +1,7 @@
 
-from application.Editor.uieditor import UIEditor
+from application.Editor.UIEditor.uieditor import UIEditor
 
-class FormEditor(UIEditor):
+class MenuEditor(UIEditor):
     def __init__(self,app_interface):
         super().__init__(app_interface)
 

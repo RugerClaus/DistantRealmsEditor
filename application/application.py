@@ -93,7 +93,7 @@ class Application:
 
     def initialize_ui_project_browser(self):
         import importlib
-        from application.Editor import uiprojectbrowser
+        from application.Editor.UIEditor import uiprojectbrowser
         importlib.reload(uiprojectbrowser)
         self.ProjectBrowser = uiprojectbrowser.UIProjectBrowser(self)
         self.distant_realms.ui_controller.clear()
@@ -101,7 +101,7 @@ class Application:
 
     def initialize_cellmap_project_browser(self):
         import importlib
-        from application.Editor import cellmapprojectbrowser
+        from application.Editor.UIEditor import cellmapprojectbrowser
         importlib.reload(cellmapprojectbrowser)
         self.ProjectBrowser = cellmapprojectbrowser.CellMapProjectBrowser(self)
         self.distant_realms.ui_controller.clear()
@@ -117,7 +117,7 @@ class Application:
 
     def initialize_menu_editor(self):
         import importlib
-        from application.Editor.Menu import menueditor
+        from application.Editor.UIEditor.Menu import menueditor
         importlib.reload(menueditor)
         self.editor = menueditor.MenuEditor(self.distant_realms)
         self.distant_realms.ui_controller.clear()
@@ -125,7 +125,7 @@ class Application:
 
     def initialize_form_editor(self):
         import importlib
-        from application.Editor.Form import formeditor
+        from application.Editor.UIEditor.Form import formeditor
         importlib.reload(formeditor)
         self.editor = formeditor.FormEditor(self.distant_realms)
         self.distant_realms.ui_controller.clear()
@@ -133,7 +133,7 @@ class Application:
 
     def initialize_cellmap_editor(self):
         import importlib
-        from application.Editor import cellmap_editor
+        from application.UIEditor.Editor import cellmap_editor
         importlib.reload(cellmap_editor)
         self.editor = cellmap_editor.CMEditor(self.distant_realms)
 

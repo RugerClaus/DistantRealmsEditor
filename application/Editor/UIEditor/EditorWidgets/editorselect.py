@@ -1,5 +1,5 @@
 from core.util.colors import white, black
-from application.Editor.EditorWidgets.editorwidget import EditorWidget
+from application.Editor.UIEditor.EditorWidgets.editorwidget import EditorWidget
 
 
 class EditorSelect(EditorWidget):

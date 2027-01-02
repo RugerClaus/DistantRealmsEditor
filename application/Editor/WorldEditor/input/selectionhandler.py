@@ -20,16 +20,14 @@ class SelectionHandler:
 
     def copy_cells(self):
 
-        import copy
+        self.copied_cells = {
+            position: {
+                "id": data["id"],
+                "position": position
+            }
+            for position, data in self.selected_cells.items()
+        }
 
-        self.copied_cells = copy.deepcopy(self.selected_cells)
-
-        for cell_position, cell_data in self.copied_cells.items():
-
-            print(
-                f"ID: {cell_data['id']}, "
-                f"Position: {cell_data['position']}"
-            )
 
     def delete_selected_cells(self):
 
@@ -52,34 +50,54 @@ class SelectionHandler:
 
         if not self.copied_cells:
             return
+
         if self.selected_map is None:
             return
-        import copy
+
         positions = [
             data["position"]
             for data in self.copied_cells.values()
         ]
+
         min_column = min(pos[0] for pos in positions)
         min_row = min(pos[1] for pos in positions)
+
         target_column, target_row = target_position
+
         self.selected_cells.clear()
+
+        changes = []
+
         for cell_data in self.copied_cells.values():
+
             original_column, original_row = cell_data["position"]
+
             new_column = target_column + (original_column - min_column)
             new_row = target_row + (original_row - min_row)
-            if not 0 <= new_column < self.selected_map.columns and 0 <= new_row < self.selected_map.rows:
+
+            if not (
+                0 <= new_column < self.selected_map.columns and
+                0 <= new_row < self.selected_map.rows
+            ):
                 continue
 
             cell_id = cell_data["id"]
 
-            self.selected_map.set_cell(new_column,new_row,cell_id)
+            changes.append((
+                new_column,
+                new_row,
+                cell_id
+            ))
 
             self.selected_cells[(new_column, new_row)] = {
                 "id": cell_id,
                 "position": (new_column, new_row)
             }
 
+        self.selected_map.set_cells(changes)
+
         self.dirty = True
+
 
     def cut_cells(self):
 
@@ -89,11 +107,19 @@ class SelectionHandler:
         if self.selected_map is None:
             return
 
-        # Copy the selected cells first.
         self.copy_cells()
 
-        # Then remove them from the map.
-        self.delete_selected_cells()
+        changes = [
+            (column, row, 0)
+            for column, row in self.selected_cells
+        ]
+
+        self.selected_map.set_cells(changes)
+
+        self.clear_selection()
+
+        self.dirty = True
+
 
 
     def begin_drag_selection(self, position):

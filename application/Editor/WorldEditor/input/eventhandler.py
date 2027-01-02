@@ -125,8 +125,9 @@ class EventHandler:
 
 
         # Cell picker remains independently interactive.
-        if self.cell_picker:
-            self.cell_picker.handle_event(event,command)
+        if self.editor_tool_state.is_state(EDITOR_TOOL.DRAW):
+            if self.cell_picker:
+                self.cell_picker.handle_event(event,command)
 
         # Map selector remains independently interactive.
         if self.state.is_state(WORLD_EDITOR_STATE.MAP) and self.toolbar_dropdown_state.is_state(TOOLBAR_DROPDOWN_DISPLAY_STATE.INACTIVE):

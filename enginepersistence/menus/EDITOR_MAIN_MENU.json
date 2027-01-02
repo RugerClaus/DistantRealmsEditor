@@ -520,8 +520,8 @@
             "type": "scrollable_text",
             "text": "editorchangelog.txt",
             "position": [
-                0.6967,
-                0.3185
+                0.6867,
+                0.4815
             ],
             "color": [
                 255,
@@ -529,7 +529,7 @@
                 255
             ],
             "width": 0.6,
-            "height": 0.2,
+            "height": 0.5,
             "align": "left",
             "line_spacing": 0.01,
             "font_size": 20

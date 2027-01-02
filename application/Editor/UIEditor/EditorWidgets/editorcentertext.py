@@ -1,4 +1,4 @@
-from application.Editor.EditorWidgets.editorwidget import EditorWidget
+from application.Editor.UIEditor.EditorWidgets.editorwidget import EditorWidget
 
 
 class EditorCenterText(EditorWidget):

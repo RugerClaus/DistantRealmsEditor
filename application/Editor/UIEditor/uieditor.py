@@ -1,15 +1,15 @@
 import ast
 from core.util.colors import *
-from application.Editor.EditorWidgets.widgetutility import WidgetUtility
-from application.Editor.EditorWidgets.editorbutton import EditorButton
-from application.Editor.EditorWidgets.editorlabel import EditorLabel
-from application.Editor.EditorWidgets.editorheader import EditorHeader
-from application.Editor.EditorWidgets.editorcentertext import EditorCenterText
-from application.Editor.EditorWidgets.editorimage import EditorImage
-from application.Editor.EditorWidgets.editorquery import EditorQuery
-from application.Editor.EditorWidgets.editorscrollabletext import EditorScrollableText
-from application.Editor.EditorWidgets.editorselect import EditorSelect
-from application.Editor.EditorWidgets.editortextbox import EditorTextBox
+from application.Editor.UIEditor.EditorWidgets.widgetutility import WidgetUtility
+from application.Editor.UIEditor.EditorWidgets.editorbutton import EditorButton
+from application.Editor.UIEditor.EditorWidgets.editorlabel import EditorLabel
+from application.Editor.UIEditor.EditorWidgets.editorheader import EditorHeader
+from application.Editor.UIEditor.EditorWidgets.editorcentertext import EditorCenterText
+from application.Editor.UIEditor.EditorWidgets.editorimage import EditorImage
+from application.Editor.UIEditor.EditorWidgets.editorquery import EditorQuery
+from application.Editor.UIEditor.EditorWidgets.editorscrollabletext import EditorScrollableText
+from application.Editor.UIEditor.EditorWidgets.editorselect import EditorSelect
+from application.Editor.UIEditor.EditorWidgets.editortextbox import EditorTextBox
 
 from core.state.ApplicationLayer.Editor.Button.Style.state import BUTTON_STYLE_STATE
 from core.state.ApplicationLayer.Editor.Button.Style.statemanager import ButtonStyleStateManager

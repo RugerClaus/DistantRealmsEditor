@@ -61,3 +61,16 @@ Development version Alpha 0.2.0 - 2026-12-31
 - Added an Editor Tool selection of modes to handle modes
 - Added draw mode
 - Added select mode for both drag selecting a rectangular grouping of cells or individually selecting them
+- Added toolbar for selecting editor tool modes (Draw, Select, Move, Erase)
+
+Development version Alpha 0.2.1- 2027-01-02
+---------------------------------------------
+- Updated to Distant Realms version 0.9.1-alpha
+- Fixed copying/cutting and pasting of large cell maps avoiding using the disk to update the pasted cell positions
+- Fixed canvas event handling after creating a new cell map
+- Set the system to update the editor tool selector to highlight the default active editor tool (Draw mode) at startup
+- Added a way to set multiple cells in the cell map system for the engine so the editor can be more efficient
+- Made it so the default selected cell for drawing is 1
+- Made default mode Select rather than Draw since that makes more sense (most IMP software is like this and the system is designed to be like IMP software)
+- Erase is the only mode that can erase now, Draw mode can't touch cell ID 0
+- Moved all UI editor related files into their own subdirectory of the Editor application
